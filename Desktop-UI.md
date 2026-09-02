@@ -32,7 +32,9 @@ interfaces [App Core](App-Core) declares.
   The selected row shows the terraform-spectrum gradient on its leading edge over a faint tint.
   Below it, the 15-locale language `ComboBox`; in the footer, the loaded file's path.
 - **Content** — a `Grid`: row 0 is the header bar (page title, the primary **Save** button with
-  `HotKey="Ctrl+S"`, and the save/dirty state); row 1 is a `ContentControl` bound to `CurrentPage`.
+  `HotKey="Ctrl+S"`, and the save/dirty state); row 1 is an error banner, shown only when a page's
+  `Load()` threw, so a malformed save cannot take the app down with the file still open; row 2 is a
+  `ContentControl` bound to `CurrentPage`.
 
 `MainWindow.axaml.cs` handles two things itself:
 
@@ -87,6 +89,11 @@ Things that will cost you an afternoon if you get them wrong:
 | `IScreenReaderAnnouncer` | `AvaloniaScreenReaderAnnouncer` | A hidden live-region `TextBlock` |
 | `IAppVersionInfo` | `AvaloniaAppVersionInfo` | Assembly version |
 | `ILanguageStore`, `IDisclaimerGate` | `JsonSettingsStore` | `<ApplicationData>/PCEdit/settings.json` |
+| `ISaveBackupService` | `LocalFileSaveBackupService` | `<LocalApplicationData>/PCEdit/backups` |
+
+The backups deliberately sit under `LocalApplicationData` rather than the `ApplicationData` holding
+`settings.json`: on Windows that is the roaming profile, and megabytes of save copies have no
+business syncing between machines.
 
 `Converters/AppConverters.cs` holds thin `IValueConverter` wrappers over the Core presentation
 helpers (`VitalStatus`, `StatusPalette`) — the classification logic itself stays in Core, where it is

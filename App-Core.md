@@ -25,7 +25,7 @@ void MutateUnlocks(Func<SaveFileUnlocks, SaveFileUnlocks> mutate);
 void ReplaceTerraformation(string planetId, Func<PlanetTerraformation, PlanetTerraformation> mutate);
 void ReplacePlayer(long playerId, Func<PlayerData, PlayerData> mutate);
 void ReplaceInventory(int inventoryId, Func<Inventory, Inventory> mutate);
-void GrantTerraTokens(long playerId, int amount);
+int  GrantTerraTokens(long playerId, int amount);
 ```
 
 **ViewModels never build a modified save themselves.** They call one of these, which applies the
@@ -34,7 +34,14 @@ Centralising it is the reason an edit cannot accidentally drop a field it did no
 
 `GrantTerraTokens` is the one composite operation: it raises the save's balance, the all-time total,
 **and** the chosen player's earned count, because a balance above the all-time total is a state the
-game never produces.
+game never produces. All three are 32-bit and saturate at the maximum rather than wrapping to a
+negative balance; the return value is what the balance could actually take, so a clamped grant can
+be reported honestly.
+
+`Save` also copies the file aside first, through `ISaveBackupService` — once per file opened rather
+than once per save, since by the second save the file on disk is already PCEdit's own output and the
+pristine copy is the only one that cannot be reconstructed. A backup that fails is logged and the
+save proceeds: refusing the user's edit because a safety copy failed inverts the priority.
 
 ## Domain services
 
@@ -44,9 +51,9 @@ game never produces.
 | `IPlanetIndex` / `PlanetIndex` | Which worlds exist, and which world a `WorldObject.Planet` hash is |
 | `IItemCatalog` / `ItemCatalog` | `GId` → display name + category icon |
 | `ILogisticsGroupCatalog` / `LogisticsGroupCatalog` | Known logistics group ids → friendly names |
-| `WorldObjectIdsCodec` | The inventory `woIds` comma-string |
+| `WorldObjectIdsCodec` | The inventory `woIds` comma-string — skips entries it cannot read, and carries them through a rewrite untouched |
 | `GroupListCodec` | The `demandGrps` / `supplyGrps` comma-strings |
-| `PositionCodec` | The `"x,y,z"` string shared by player and object positions |
+| `PositionCodec` | The `"x,y,z"` string shared by player and object positions — use `TryParse` for anything read out of a save |
 
 ### InventoryEditor
 
@@ -113,6 +120,7 @@ The head implements these; Core only ever sees the interface.
 | `IScreenReaderAnnouncer` | Announce status changes to assistive technology |
 | `IAppVersionInfo` | The running version, for About |
 | `ILanguageStore`, `IDisclaimerGate` | Persist the chosen language and the disclaimer acknowledgement |
+| `ISaveBackupService` | Keep a copy of a save from before PCEdit first wrote to it |
 
 `INavigationService` is deliberately narrow — go to Overview, go to Open File, open the
 select-inventory modal, open the logistics editor, close the modal. No URL routing, no view types.

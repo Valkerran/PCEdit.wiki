@@ -28,6 +28,13 @@ BOM?  \r  <section 0>  \r@\r  <section 1>  \r@\r  …  \r@\r  <section 9>  \r@
 A section holds either **one JSON object** or a **list of JSON objects** joined by the record
 separator.
 
+> [!IMPORTANT]
+> An `@` only separates sections where the framing line breaks bracket it. Players can type one into
+> a container or sign label, or into a player name, and those sit inside sections 3 and 2 as
+> ordinary JSON string content. A reader that splits on every `@` in the file mis-frames such a save
+> — PCEdit did until **v1.3.0**, and for one placement it dropped part of the file with no error at
+> all.
+
 ### The byte-order mark matters
 
 The Steam build writes the BOM; the WGS (Game Pass) build does not, and the game **rejects** a Game

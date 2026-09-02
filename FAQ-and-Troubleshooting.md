@@ -5,8 +5,24 @@
 **Is it safe?**
 It is careful, but it is a save editor. PCEdit reproduces the game's file framing byte for byte —
 an unedited load-and-save is asserted identical to the original in the test suite, so a diff after
-an edit shows only your edit. That said, a *legal* file can still hold a nonsensical value.
-Back up your save.
+an edit shows only your edit. Saves are written atomically, so an interrupted write cannot leave a
+truncated file, and since **v1.3.0** PCEdit copies your save aside before it first writes to one.
+That said, a *legal* file can still hold a nonsensical value, and none of that protects you from an
+edit you meant to make and later regret. Keep your own backup too.
+
+**Where does PCEdit keep its copies of my saves?**
+From **v1.3.0**, the first time PCEdit saves a file after you open it, the original is copied here:
+
+| Platform | Folder |
+|---|---|
+| Windows | `%LocalAppData%\PCEdit\backups` |
+| Linux | `~/.local/share/PCEdit/backups` |
+| macOS | `~/Library/Application Support/PCEdit/backups` — hidden in Finder, so use **Go → Go to Folder** |
+
+The five most recent copies of each save file are kept, and the folder is shown on PCEdit's About
+page. The copy is taken once per file you open rather than once per save, so it is the file as it
+was before PCEdit touched it. If it cannot be written the save still goes ahead, so treat it as a
+safety net rather than a guarantee.
 
 **Does it work with my game version?**
 PCEdit is tested against **2.008** and **2.102** (*Skeo*), on Steam and Xbox / PC Game Pass. The
@@ -45,6 +61,13 @@ try the largest GUID-named blob instead.
 Two usual causes: the game was running while you saved (it wrote its own copy back over yours), or
 you edited a different file from the one the game loads. Close the game before editing, and check
 the path in PCEdit's footer against [Save File Locations](Save-File-Locations).
+
+**My save will not open in PCEdit**
+On versions before **v1.3.0**, an `@` anywhere in a container label, a sign, or a player name was
+enough: that character separates the sections of a save file, and the editor could not tell one of
+those from one you had typed. Update to v1.3.0 or later. If a current version still refuses a save,
+please [open an issue](https://github.com/Valkerran/PCEdit/issues) with your platform and game
+version.
 
 **The game says "file error" after editing**
 This was a real bug affecting Xbox / PC Game Pass saves before **v1.1.1** — the editor added a

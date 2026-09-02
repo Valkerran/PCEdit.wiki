@@ -26,10 +26,21 @@ flowchart LR
 first bytes and writes UTF-8 with a BOM only if the file already had one — or if the path is new
 ("Save As" semantics). That is what keeps Steam saves BOM'd and Game Pass saves BOM-less.
 
+`Save` is **atomic** (v1.3.0). It writes to a sibling `.pcedit-tmp` file, flushes it to the physical
+disk, then swaps it in with `File.Move(overwrite: true)`, so an interrupted write cannot leave a
+truncated save behind. The BOM probe therefore has to read the *original* path, before the swap —
+reading the temp file instead would silently regress the Game Pass path.
+
 ### Serializer
 
 `Deserialize` is lenient about whitespace and line endings; `Serialize` reproduces the game's framing
 exactly. The section order is hard-coded and must stay in step with `PlanetCrafterSaveFile`.
+
+The section split matches an `@` **only where the framing line breaks bracket it** — lookaround
+rather than a consuming match, so two separators sharing a line break around an empty section are
+both still found. Splitting on the bare character mis-framed any save with an `@` in free text; see
+[Save File Format](Save-File-Format). A file yielding more than ten sections is now rejected with a
+clear error instead of being read past and silently truncated on the next save.
 
 ### Record serializer
 

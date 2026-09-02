@@ -8,9 +8,10 @@ PCEdit is an unofficial fan tool. It is **not** affiliated with, endorsed by, or
 developers of The Planet Crafter.
 
 > [!WARNING]
-> PCEdit writes over the save file you opened — there is no "Save As" and no automatic backup.
-> **Back up your save before editing.** A bad edit can corrupt a save and lose progress. See the
-> [Disclaimer](https://github.com/Valkerran/PCEdit/blob/main/DISCLAIMER.md).
+> PCEdit writes over the save file you opened — there is no "Save As". Since **v1.3.0** it copies
+> the original aside before it first writes to a file, but that is a safety net rather than a
+> substitute: **keep your own backup as well.** A bad edit can corrupt a save and lose progress.
+> See the [Disclaimer](https://github.com/Valkerran/PCEdit/blob/main/DISCLAIMER.md).
 
 ## Start here
 

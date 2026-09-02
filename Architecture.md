@@ -54,6 +54,7 @@ the stored culture, then shows `MainWindow`.
 | `IScreenReaderAnnouncer` | `AvaloniaScreenReaderAnnouncer` |
 | `IAppVersionInfo` | `AvaloniaAppVersionInfo` |
 | `ILanguageStore`, `IDisclaimerGate` | `JsonSettingsStore` |
+| `ISaveBackupService` | `LocalFileSaveBackupService` |
 
 ## Two invariants worth internalising
 

@@ -24,6 +24,10 @@ One grant touches three counters:
 Keeping all three in step is deliberate: the game and its statistics screens read them separately,
 and a balance that exceeds the all-time total is an inconsistency the game never produces itself.
 
+Each counter is a 32-bit integer in the save format, so each stops at 2,147,483,647. From **v1.3.0**
+a grant that would go past that saturates there instead of wrapping round to a negative balance, and
+the confirmation reports what was actually granted rather than what you asked for.
+
 Tokens are a **shared, save-wide balance** — the player you pick decides who gets the credit in the
 per-player statistics, not who can spend them.
 

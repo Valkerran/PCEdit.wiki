@@ -50,17 +50,22 @@ disclaimer.
 It is small, human-readable JSON. Delete it to reset PCEdit to a first-run state — the disclaimer
 will show again and the language returns to following the OS.
 
-Nothing else is persisted: no window layout, no recent-files list, no telemetry. PCEdit does not
-phone home and does not need a network connection.
+The only other thing PCEdit writes outside your save folder is the copy it keeps of a save from
+before it first edited it, in a separate folder — see
+[FAQ & Troubleshooting](FAQ-and-Troubleshooting). Beyond those two, nothing is persisted: no window
+layout, no recent-files list, no telemetry. PCEdit does not phone home and does not need a network
+connection.
 
 ## The disclaimer
 
 Shown once on first run, and again if the disclaimer text itself is materially revised (the
-acknowledgement records which version you accepted). Its wording is the single source shared by the
+acknowledgement records which version you accepted). It was revised in **v1.3.0** to describe the
+copy PCEdit now keeps, so it appears once more when you upgrade. Its wording is the single source shared by the
 app, the Linux store listing, and the repository's
 [DISCLAIMER.md](https://github.com/Valkerran/PCEdit/blob/main/DISCLAIMER.md).
 
 ## The About page
 
-Shows the running version — quote it when reporting a bug — plus the disclaimer text and the
-[save-file locations](Save-File-Locations) for each platform.
+Shows the running version — quote it when reporting a bug — plus the disclaimer text, the folder
+PCEdit keeps its save copies in, and the [save-file locations](Save-File-Locations) for each
+platform.
