@@ -5,10 +5,16 @@ Each release publishes four self-contained builds of `PCEdit.Desktop` to a GitHu
 
 | Platform | Artifact | Built on |
 |---|---|---|
-| Linux | `PCEdit-<version>-x86_64.AppImage` | `ubuntu-22.04` (oldest practical glibc) |
+| Linux | `PCEdit-<version>-<build>.x86_64.AppImage` | `ubuntu-22.04` (oldest practical glibc) |
 | Windows | `PCEdit-<version>-win-x64.zip` | `windows-latest` |
 | macOS (Intel) | `PCEdit-<version>-macos-x64.zip` | `macos-latest` |
 | macOS (Apple Silicon) | `PCEdit-<version>-macos-arm64.zip` | `macos-latest` |
+
+The `<build>` in the AppImage name is the workflow run number (e.g. `PCEdit-1.5.0-16.x86_64.AppImage`).
+
+**What the checksums prove.** `SHA256SUMS.txt` ships in the same Release as the files it describes,
+so it proves a download arrived intact — not who made it. None of the artifacts is code-signed; the
+trust anchor is the repository and its release workflow.
 
 The repository's own copy of this procedure is
 [`RELEASING.md`](https://github.com/Valkerran/PCEdit/blob/main/RELEASING.md).
@@ -81,6 +87,10 @@ entry — the entry arrives with the change that fills the version.
 - The Linux portability matrix green on the **CI-built** AppImage — see
   [Building & Packaging](Building-and-Packaging).
 - `CHANGELOG.md` has an entry for the version being released.
+- **This wiki and the repository docs are audited against the release** — README, `RELEASING.md`,
+  `deploy/README.md`, the tool READMEs and every wiki page the release touched — so documentation
+  does not go stale release by release. Check names, counts, button labels and artifact names
+  against the code and the actual release assets.
 
 ## Local packaging
 

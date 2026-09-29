@@ -74,10 +74,12 @@ abbreviated key spellings a symmetric model round-trip cannot catch — `demandG
 *every* placed world object on the multi-planet fixture.
 
 **App layer**
-`SaveFileWorkspaceTests`, `InventoryEditorTests` (moves, full-destination refusal, grouping),
-`PlanetIndexTests`, the codec tests, `ItemCatalogTests` / `LogisticsGroupCatalogTests` (the embedded
-JSON parses and every item's category exists), and ViewModel tests for Overview, Inventories,
-Teleport and the logistics editor.
+`SaveFileWorkspaceTests`, `InventoryEditorTests` (moves, full-destination refusal, grouping, the Move
+dialog's options), `PlanetIndexTests`, the codec tests, `ItemCatalogTests` /
+`LogisticsGroupCatalogTests` (the embedded JSON parses and every item's category exists),
+`IdSearchTests` and `InventoryGroupTests` (id-prefix matching, text vs id search, narrowing a card to
+its matching items while keeping the true fill), and ViewModel tests for Overview, Inventories, the
+Move dialog (`SelectInventoryViewModelTests`), Teleport and the logistics editor.
 
 **Localization**
 `LocalizationCatalogTests` enforce key parity across all 15 catalogs, non-empty values, matching
@@ -86,7 +88,10 @@ Teleport and the logistics editor.
 ## Test doubles
 
 `PCEdit.App.Core.Tests/Fakes/` holds hand-written fakes for the platform interfaces
-(`FakeNavigationService`, `FakeSaveFileStore`, `FakeScreenReaderAnnouncer`) — no mocking framework.
+(`FakeNavigationService`, `FakeDialogService`, `FakeSaveFileStore`, `FakeSaveBackupService`,
+`FakeScreenReaderAnnouncer`) — no mocking framework. The test stack is xUnit 2 with
+`Microsoft.NET.Test.Sdk` 18 and `xunit.runner.visualstudio` 4; there is no coverage collector.
+Dependabot keeps the two test projects on the same versions through one grouped update.
 `Fixtures/WorkspaceFixtures.cs` builds a loaded workspace to drive ViewModels against.
 
 ## What is not covered

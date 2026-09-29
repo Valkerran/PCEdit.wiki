@@ -49,8 +49,9 @@ save proceeds: refusing the user's edit because a safety copy failed inverts the
 |---|---|
 | `IInventoryEditor` / `InventoryEditor` | Inventory grouping, item moves, logistics config |
 | `IPlanetIndex` / `PlanetIndex` | Which worlds exist, and which world a `WorldObject.Planet` hash is |
-| `IItemCatalog` / `ItemCatalog` | `GId` → display name + category icon |
-| `ILogisticsGroupCatalog` / `LogisticsGroupCatalog` | Known logistics group ids → friendly names |
+| `IItemCatalog` / `ItemCatalog` | `GId` → display name, category icon, logistics flags, game-version metadata |
+| `ILogisticsGroupCatalog` / `LogisticsGroupCatalog` | The logistics pick-lists — a projection of the item catalog's `canDemand` / `canSupply` flags, minus deprecated items (no data file of its own since v1.4.0) |
+| `IdSearch` | The "search by id" rule shared by the Inventories page and the Move dialog: a digits-only term (optional `#`) matches ids **by prefix** and does not fall back to text |
 | `WorldObjectIdsCodec` | The inventory `woIds` comma-string — skips entries it cannot read, and carries them through a rewrite untouched |
 | `GroupListCodec` | The `demandGrps` / `supplyGrps` comma-strings |
 | `PositionCodec` | The `"x,y,z"` string shared by player and object positions — use `TryParse` for anything read out of a save |
@@ -58,13 +59,30 @@ save proceeds: refusing the user's edit because a safety copy failed inverts the
 ### InventoryEditor
 
 - **`BuildInventoryGroups()` is O(n).** It pre-indexes world objects and container → inventory links
-  once; a real save has ~500 inventories and ~5000 world objects, and the naive nested scan is
-  visibly slow. Each `InventoryGroup` is tagged with an `InventoryKind` (for the page's type filter)
+  once; a real multi-planet save has ~1,000 inventories and ~12,000 world objects, and the naive
+  nested scan is visibly slow. Each `InventoryGroup` is tagged with an `InventoryKind` (for the page's type filter)
   and a `PlanetId` resolved via `IPlanetIndex` (for its world filter).
 - **`TryMoveItem`** removes the object from the source inventory *before* adding it to the
   destination, and refuses a move into an inventory already at `Inventory.Size`.
+- **`GetDestinationOptions`** builds the Move dialog's list. Each `InventoryOptionView` carries its
+  `Kind` and owning container's object id, and has a `Matches()` using `IdSearch`, so the dialog
+  and the page search the same way.
 - **`GetLogisticsContainer` / `UpdateLogistics`** read and write demand groups, supply groups and
   priority. Only logistics containers carry a `priority` key, which is how one is recognised.
+
+### InventoryGroup and search
+
+`InventoryGroup` (one Inventories card) is a **record** since v1.5.0, so a filtered copy is a `with`
+expression that cannot drop a property. `NarrowTo(query)` returns the card to show for a search:
+
+- the card itself when the **inventory** matches (label, world, inventory id, container object id);
+- a copy listing only the **matching items** when only its contents match — `TotalItemCount` keeps
+  the true count, so `CapacityLabel` still reads the real fill and `IsNarrowed` drives the
+  "Showing N of M items" caption;
+- `null` when nothing matches.
+
+`InventoriesViewModel` builds the full card list once per `Load()` and projects it through
+`NarrowTo` on every filter change; the prebuilt list is never modified.
 
 ### PlanetIndex
 

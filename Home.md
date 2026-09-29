@@ -1,6 +1,6 @@
 # PCEdit
 
-A save-file editor for the game *[The Planet Crafter](https://www.plaentcrafter.com/)* — view and
+A save-file editor for the game *[The Planet Crafter](https://store.steampowered.com/app/1284190/)* — view and
 edit players, world terraforming, inventories, logistics containers and terra tokens, and teleport
 a player between locations.
 
@@ -29,7 +29,7 @@ developers of The Planet Crafter.
 | | |
 |---|---|
 | **Platforms** | Linux (AppImage), Windows (zip), macOS (unsigned `.app`) |
-| **Game versions tested** | The Planet Crafter **2.008** and **2.102** (*Skeo*), Steam and Xbox / PC Game Pass |
+| **Game versions tested** | The Planet Crafter **2.008** and **2.102** (*Skeo*), Steam and Xbox / PC Game Pass. 2.103 (Sep 2026) not yet verified |
 | **Languages** | 15 — English (US/UK), French, German, Spanish, Italian, Polish, Portuguese (PT/BR), Russian, Turkish, Japanese, Korean, Chinese (Simplified/Traditional) |
 | **License** | [GNU GPL v3-or-later](https://github.com/Valkerran/PCEdit/blob/main/LICENSE) |
 | **Downloads** | [Latest release](https://github.com/Valkerran/PCEdit/releases/latest) · [all releases](https://github.com/Valkerran/PCEdit/releases) |
@@ -40,7 +40,7 @@ developers of The Planet Crafter.
 | Page | What it does | Details |
 |---|---|---|
 | **Overview** | Player summary, and per-planet terraforming levels (oxygen, heat, pressure, plants, insects, animals, purification) | [Overview & Terraforming](Overview-and-Terraforming) |
-| **Inventories** | Browse every inventory in the save, search and filter it, move an item from one inventory to another | [Inventories](Inventories) |
+| **Inventories** | Browse every inventory in the save, find inventories and items by name or id, move an item from one inventory to another | [Inventories](Inventories) |
 | **Logistics** | Edit a logistics container's demand groups, supply groups and priority | [Logistics Editor](Logistics-Editor) |
 | **Terra Tokens** | Grant terra tokens to a player | [Terra Tokens](Terra-Tokens) |
 | **Teleport** | Move one player to a landmark, a world's arrival point, or raw X/Y/Z coordinates | [Teleport](Teleport) |

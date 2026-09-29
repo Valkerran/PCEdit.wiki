@@ -18,7 +18,7 @@ The window is a nav pane on the left, the current page on the right, and a heade
 
 ## 3. Open a save
 
-**Open File** in the nav pane → **Open** → pick the save file. PCEdit parses it and unlocks the
+**Open File** in the nav pane → **Choose Save File…** → pick the save file. PCEdit parses it and unlocks the
 other pages. The loaded path is shown in the footer.
 
 If the file is not a Planet Crafter save, the open fails and says so — nothing is written.
@@ -40,6 +40,8 @@ Each page applies its change **into memory only**. The header shows unsaved chan
 
 Press **Save** in the header (or `Ctrl+S`). PCEdit writes back over the file you opened, preserving
 its exact framing — same byte-order-mark behaviour, same number formatting, unknown keys untouched.
+The first save after opening a file also copies the original into PCEdit's backups folder (shown on
+the **About** page).
 
 Closing the window with unsaved changes asks for confirmation first.
 

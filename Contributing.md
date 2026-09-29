@@ -55,8 +55,7 @@ One commit per completed phase — not one commit for the whole plan. Before eac
    ```bash
    python tools/i18n/gen_satellites.py          # CI fails on drift
    python tools/i18n/gen_metainfo.py            # CI fails on drift
-   python tools/item-catalog/gen_catalog.py     # no CI guard — you are the guard
-   python tools/item-catalog/gen_logistics_groups.py
+   python tools/item-catalog/gen_catalog.py     # CI fails on drift (since v1.4.1)
    ```
 
 Commit messages say **what changed and why**.
@@ -92,7 +91,9 @@ entry arrives with the change that fills the version.
 - Both test projects pass.
 - `PCEdit.Desktop` builds.
 - A `linux-x64` publish carries app-local ICU.
-- The generated localization satellites and AppStream metadata match the catalog — **commit them**.
+- The generated localization satellites, AppStream metadata and item catalog match their generators
+  — **commit them**.
+- The Avalonia build-telemetry opt-out is still in effect.
 - `<VersionPrefix>` is well-formed and not behind the newest release tag.
 
 ## House rules worth knowing before you write code
@@ -104,8 +105,7 @@ entry arrives with the change that fills the version.
   [Save File Library](Save-File-Library).
 - **Keep `PCEdit.App.Core` free of any UI-framework reference.** Platform concerns go behind an
   interface.
-- **Don't hand-edit generated files**: the satellite `.resx`, the AppStream XML, `ItemCatalog.json`,
-  `LogisticsGroups.json`.
+- **Don't hand-edit generated files**: the satellite `.resx`, the AppStream XML, `ItemCatalog.json`.
 - **Don't let a test overwrite a fixture save**, and never let `Interplanetary-2.102.json` gain a
   BOM. See [Testing](Testing).
 

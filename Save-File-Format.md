@@ -48,8 +48,8 @@ whatever the file on disk already had, and only writes a BOM for a path that doe
 | 0 | Unlocks | single object | `SaveFileUnlocks` |
 | 1 | Terraformation | list — one per planet | `PlanetTerraformation` |
 | 2 | Players | list | `PlayerData` |
-| 3 | World objects | list — the big one (~5000 in a real save) | `WorldObject` |
-| 4 | Inventories | list (~500 in a real save) | `Inventory` |
+| 3 | World objects | list — the big one (~12,000 in a real multi-planet save) | `WorldObject` |
+| 4 | Inventories | list (~1,000 in a real multi-planet save) | `Inventory` |
 | 5 | Statistics | single object | `SaveFileStatistics` |
 | 6 | Read messages | list | `ReadMessage` |
 | 7 | Story events | list | `StoryEvent` |
@@ -86,7 +86,7 @@ Every object that exists in the world *or* in an inventory. Keys are heavily abb
 | Key | Meaning |
 |---|---|
 | `id` | Object id — the identity referenced from inventories |
-| `gId` | Group id: *what* the object is (`Iron`, `Uranium1`, `Teleporter1`…) |
+| `gId` | Group id: *what* the object is (`Iron`, `Uranim`, `Teleporter1`…) |
 | `pos` / `rot` | Position / rotation, as `"x,y,z"` strings |
 | `planet` | **Integer hash** of the planet id (see below) |
 | `liId` | Linked inventory id — how a container points at its inventory |
@@ -158,6 +158,7 @@ This is what lets PCEdit open a save from a game build it has never seen without
 | From | To | What changed |
 |---|---|---|
 | 2.008 | 2.102 (*Skeo*) | **One key**: `logisticsPaused` added to section 0. Framing, section count and order, BOM behaviour, and every key in sections 1–9 unchanged — on both Steam and Game Pass. |
+| 2.102 | 2.103 | Not yet verified. |
 
 A version-added field is modelled as **nullable**, so a save written before the field existed does
 not gain it on save and keeps round-tripping byte for byte. Apply that rule to every future addition.

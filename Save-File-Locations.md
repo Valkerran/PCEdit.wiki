@@ -14,7 +14,10 @@ folder.
 
 ## Back up first
 
-PCEdit **overwrites the file you opened**. There is no "Save As" and no automatic backup.
+PCEdit **overwrites the file you opened** — there is no "Save As". Since **v1.3.0** it copies the
+original aside the first time it saves a file after you open it (see
+[where those copies go](FAQ-and-Troubleshooting)), but that is a safety net, not a substitute for your
+own backup:
 
 ```bash
 cp "Standard-2.json" "Standard-2.json.bak"

@@ -26,7 +26,8 @@ safety net rather than a guarantee.
 
 **Does it work with my game version?**
 PCEdit is tested against **2.008** and **2.102** (*Skeo*), on Steam and Xbox / PC Game Pass. The
-format did not change between them beyond one new key. Newer builds will very likely open too; the
+format did not change between them beyond one new key. **2.103** (September 2026, the final Skeo
+patch) has not been verified yet. Newer builds will very likely open too; the
 parser preserves keys it does not recognise, so it does not lose data it has never seen.
 
 **Does it work with Game Pass / Xbox saves?**
@@ -41,15 +42,30 @@ tokens and terraforming values are the two things it grants outright.
 Yes, with one caveat: only the **host** player's position and planet apply reliably on load. See
 [Teleport](Teleport).
 
-**Why is an item showing a raw id like `Uranium1`?**
-Because the bundled name catalog has no friendly name for it yet. It is fully editable regardless.
-See [Item Catalog](Item-Catalog) — adding a name is a small pull request.
+**Why is an item showing a raw id instead of a name?**
+That is the item's internal *type id* (the game's own names are often odd — uranium is `Uranim`),
+shown because the bundled catalog has no friendly name for it. Since **v1.4.0** the catalog names
+628 items, including every item in the sample saves, so this is uncommon; it can still happen with
+content from a newer game build. It is fully editable regardless. See [Item Catalog](Item-Catalog) —
+adding a name is a small pull request.
+
+**How do I find a particular container or item?**
+Search on the [Inventories](Inventories) page. Text finds names and internal type ids (`iron`,
+`Tree12Seed`); digits — with or without a `#` — find inventory, container and item ids by prefix
+(since **v1.5.0**). A search that matches only some of a container's items shows just those items.
+
+**What is the difference between the ids I see?**
+Each card shows its **inventory id**; a container's label shows its **object number**, which is
+usually a different number; each item shows its own **item id**. The internal **type id** (what the
+item *is*, e.g. `Iron`) appears when you hover an item.
 
 **Where is "Save As"?**
 There isn't one. PCEdit writes back over the file you opened. Copy the file first.
 
 **Does it send anything anywhere?**
-No. No network calls, no telemetry, no update check.
+No. No network calls, no telemetry, no update check. Since **v1.4.3** building PCEdit from source
+does not phone home either — the Avalonia UI framework's build-time usage reporting is excluded. See
+the [Privacy](https://github.com/Valkerran/PCEdit#privacy) section of the README.
 
 ## Opening a save
 
@@ -85,7 +101,7 @@ carry their own ICU. Update.
 Run it without FUSE:
 
 ```bash
-./PCEdit-*-x86_64.AppImage --appimage-extract-and-run
+./PCEdit-*.AppImage --appimage-extract-and-run
 ```
 
 **`DllNotFoundException` from an X11 constructor**

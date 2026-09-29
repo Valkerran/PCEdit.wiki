@@ -54,7 +54,7 @@ The only other thing PCEdit writes outside your save folder is the copy it keeps
 before it first edited it, in a separate folder — see
 [FAQ & Troubleshooting](FAQ-and-Troubleshooting). Beyond those two, nothing is persisted: no window
 layout, no recent-files list, no telemetry. PCEdit does not phone home and does not need a network
-connection.
+connection — and since **v1.4.3** neither does building it from source.
 
 ## The disclaimer
 

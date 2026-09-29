@@ -1,7 +1,7 @@
 # Worlds & Planets
 
-Since the interplanetary update, one save can span several planets — Prime, Humble, Aqualis,
-Selenea, and so on. PCEdit shows which world something belongs to wherever it can work that out.
+Since the interplanetary update, one save can span several planets — Prime, Humble, Toxicity,
+Aqualis, Selenea, the *Skeo* moon (2.102), and so on. PCEdit shows which world something belongs to wherever it can work that out.
 
 ## Where the world shows up
 

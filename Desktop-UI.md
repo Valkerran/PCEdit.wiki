@@ -4,11 +4,26 @@
 deliberately thin — a set of views, a handful of converters, and the implementations of the platform
 interfaces [App Core](App-Core) declares.
 
-| Package | Version |
+| Package | Role |
 |---|---|
-| `Avalonia`, `Avalonia.Desktop`, `Avalonia.Themes.Fluent`, `Avalonia.Fonts.Inter` | 12.1.1 |
-| `CommunityToolkit.Mvvm` | 8.4.0 |
-| `Microsoft.Extensions.DependencyInjection` | 10.0.0 |
+| `Avalonia`, `Avalonia.Desktop`, `Avalonia.Themes.Fluent`, `Avalonia.Fonts.Inter` | The UI framework (kept in lockstep) |
+| `CommunityToolkit.Mvvm` | `ObservableObject`, `[ObservableProperty]`, `[RelayCommand]` |
+| `Microsoft.Extensions.DependencyInjection` | The composition root |
+| `Microsoft.ICU.ICU4C.Runtime` | App-local ICU, **Linux RIDs only** — see [Building & Packaging](Building-and-Packaging) |
+| `Avalonia.BuildServices` | Referenced only to **exclude** it — see below |
+
+Exact versions live in `PCEdit.Desktop.csproj`; Dependabot proposes updates weekly, with the
+Avalonia packages grouped so they move together.
+
+### No build-time telemetry
+
+`Avalonia` pulls in `Avalonia.BuildServices`, whose targets run a task on every build that reports
+to avaloniaui.net (hashed project and machine name, a machine GUID, OS, IDE, CI detection). It is
+build-time only and never reaches a published PCEdit, but it fires on every contributor machine and
+CI run. Since **v1.4.3** the csproj references it directly with `ExcludeAssets="all"`, which drops
+its targets entirely, and CI fails if `obj/*.nuget.g.targets` ever imports it again. Its version is
+pinned deliberately: an Avalonia upgrade that needs a newer one fails restore with `NU1605` instead of
+quietly re-enabling the reporting.
 
 ## Startup
 
@@ -75,9 +90,9 @@ Things that will cost you an afternoon if you get them wrong:
   scroll viewer gives it infinite height and defeats virtualization. On a real save that is the
   difference between instant and unusable.
 - `TextBox` placeholder text is `PlaceholderText`, not the obsolete `Watermark`.
-- Localized text uses the `{m:Loc Key}` / `{m:LocFormat Key, ...}` markup extensions, which bind
-  `ILocalizer.Current` through a converter so text re-reads live on a language change. See
-  [Localization](Localization).
+- Localized text uses the `{m:Loc Key}` / `{m:LocFormat Key=…, Path=…}` markup extensions, which
+  bind `ILocalizer.Current` through a converter so text re-reads live on a language change.
+  `LocFormat` takes a second argument through `Path2` (v1.5.0). See [Localization](Localization).
 
 ## Platform implementations
 
@@ -105,7 +120,8 @@ Not an afterthought, and worth preserving in any change:
 
 - Status messages are announced through `IScreenReaderAnnouncer`, errors with an error prefix.
 - Expanders carry a spoken hint describing their current state.
-- Controls that need one have an explicit accessible name (the `*A11y` string keys).
+- Controls that need one have an explicit accessible name (the `*A11y` string keys). An item's
+  **Move** button names the item *and* its id, so identical items are distinguishable.
 - The type scale and the status palette are designed to stay legible in both themes.
 
 ## Running it

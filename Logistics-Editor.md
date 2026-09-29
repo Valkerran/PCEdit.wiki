@@ -5,14 +5,15 @@ configuration directly: which item groups the container **demands**, which it **
 **priority**.
 
 Open it from the [Inventories](Inventories) page — a logistics container's card carries a demand /
-supply / priority summary and an **Edit logistics** action. Only logistics containers have one; the
+supply / priority summary and a **Demand & supply…** button. Only logistics containers have one; the
 game writes a `priority` key on those and only those, which is exactly how PCEdit identifies them.
 
 ## Demand and supply
 
 Each list holds item group ids. Add one either by:
 
-- **picking from the list** — 206 known groups with friendly names, bundled with the app; or
+- **picking from the list** — 212 known groups with friendly names, from the bundled
+  [item catalog](Item-Catalog) (items the game has retired are left out); or
 - **typing a raw id** — the pick-list is deliberately not exhaustive, so anything the game knows
   and PCEdit does not is still enterable by hand.
 

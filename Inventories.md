@@ -1,48 +1,83 @@
 # Inventories
 
 Every inventory in the save on one page: player backpacks, equipment slots, containers, and the
-odds and ends that belong to nothing in particular. A real save has hundreds of them, so the page is
-built around finding the one you want.
+odds and ends that belong to nothing in particular. A real save has hundreds of them — over a
+thousand on a multi-planet save — so the page is built around finding the one you want.
 
 ## Reading a card
 
 Each inventory is one card:
 
-- **Label** — the player, the equipment slot, or the container's own name if it has been labelled
-  in-game.
-- **Capacity** — `used/size`. The size is the game's slot count for that container.
-- **World** — which planet it is on, when PCEdit can tell. See
-  [Worlds & Planets](Worlds-and-Planets).
-- **Items** — icon plus name for each item inside.
+- **Label** — the player's inventory or equipment, or for a container its item name and the
+  container's object number, e.g. *Storage (Object #207162514)*. An inventory with no owner is
+  labelled *Inventory #N*.
+- **Inventory id** — shown under the label, e.g. *Inventory #88* (since **v1.5.0**). This is the
+  inventory's own id, which for most containers is *not* the object number in the label. It is
+  left off an unowned inventory, whose label already is its id.
+- **Capacity** — `used/size`. The size is the game's slot count for that container. It always shows
+  the container's true fill, even when a search is showing only some of its items.
+- **Items** — icon, name and **item id** (since v1.5.0) for each item inside. Hover an item for its
+  internal type id (`Iron`, `Tree12Seed`, …).
 - **Logistics summary** — demand / supply / priority, on logistics containers only. See
   [Logistics Editor](Logistics-Editor).
 
-Items whose id PCEdit has no friendly name for show the **raw in-game id** and a generic icon. They
-are perfectly editable — the name is cosmetic, from a bundled catalog of 466 items. See
-[Item Catalog](Item-Catalog).
+Items whose type PCEdit has no friendly name for show the **raw type id** and a generic icon. That
+is rare now — the bundled catalog names 628 items — and they are perfectly editable either way; the
+name is cosmetic. See [Item Catalog](Item-Catalog).
 
-## Finding an inventory
+## Finding an inventory or an item
 
 Three filters, combined:
 
 | Control | What it does |
 |---|---|
-| **Search** | Matches the inventory label, its world, and the names of the items inside it |
+| **Search** | By name or by id — see below |
 | **Type** | All · Players · Equipment · Containers |
-| **World** | One planet, or all — shown only on a save that spans more than one world |
+| **World** | One planet, or all — shown only on a save that spans more than one world. See [Worlds & Planets](Worlds-and-Planets) |
 
-The list is virtualised, so filtering hundreds of inventories stays quick.
+### Searching by name
+
+Text matches an inventory's label and world, and each item's name and internal type id — so
+`iron`, `Tree12Seed` and `Alice` all work.
+
+### Searching by id
+
+A search made only of digits — with or without a leading `#`, the way ids are displayed — is an
+**id search**. It matches, **by prefix**:
+
+- the inventory id,
+- a container's object number (the one in its label),
+- the id of every item inside.
+
+So the list narrows as you type: on a real multi-planet save `1014` leaves a handful of inventories
+and `10146` just two, while a short id like `88` finds inventory 88 and not every id that merely
+contains an 8. An id search does **not** also match names, so a bare `100` will not find
+*Terra Tokens: 100* — type part of the name instead.
+
+### What a card shows when you search
+
+- If the **inventory itself** matches — its label, world, inventory id or container number — the
+  card shows everything in it. You searched for the inventory.
+- If only **some of its items** match, the card lists just those items, with a note such as
+  *Showing 2 of 38 items*, instead of the container's entire contents (since v1.5.0). The capacity
+  badge still shows the real fill.
+
+Clear the search to see every item again. The list is virtualised, so filtering hundreds of
+inventories stays quick.
 
 ## Moving an item
 
-**Move** on an item opens a picker listing every other inventory in the save with its current
-`used/size`. Choose one and the item moves.
+**Move…** on an item opens a picker listing every other inventory in the save with its current
+`used/size` and its **inventory id**, so identically named containers can be told apart. The picker
+has its own search, which accepts names and the same id searches as the page. Choose a destination
+and the item moves.
 
 What PCEdit enforces:
 
 - The item leaves the source inventory before it is added to the destination — it is never in two
   places, and never duplicated.
-- A move into an inventory that is **already full** is refused, with the counts in the message.
+- A move into an inventory that is **already full** is refused (full destinations are greyed out),
+  with the counts in the message.
 - The source inventory itself is not offered as a destination.
 
 What PCEdit does *not* do: it does not create items, delete items, or change stack sizes. It moves
@@ -54,7 +89,13 @@ world that does have it.
 > game will honour it. Moving an item into a *machine's* inventory (a crafting or processing
 > station) is legal too, but the machine may not do anything sensible with an item it never expects.
 
-The change is in memory until you press **Save** (`Ctrl+S`).
+The change is in memory until you press **Save** (`Ctrl+S`). If a search had narrowed the card you
+moved from, the item disappears from it once the page refreshes.
+
+## Screen readers
+
+Each item's **Move** button is announced with the item's name *and* id, so two identical items no
+longer sound the same.
 
 ## Related
 

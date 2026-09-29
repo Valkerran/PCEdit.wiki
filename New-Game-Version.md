@@ -61,12 +61,17 @@ New content means new ids the UI cannot name:
 python tools/item-catalog/report_missing.py <new saves...>
 ```
 
-It lists unnamed `gId` and `unlockedGroups` values and unknown logistics group ids, with occurrence
-counts so the ids worth naming first come out on top. Curate the results into the generator tables
-and re-run the generators. See [Item Catalog](Item-Catalog).
+It lists unnamed `gId` and `unlockedGroups` values and logistics group ids missing their capability
+flag, with occurrence counts so the ids worth naming first come out on top. Curate the results into
+the generator tables and re-run `gen_catalog.py`. See [Item Catalog](Item-Catalog).
+
+Also add a block for the new release to `VERSION_INFO` in `gen_catalog.py` — `added("<version>", …)`
+for new items and `deprecated("<version>", …)` for retired ones — from the developer's version
+history. A deprecated item keeps its name for old saves but leaves the logistics pick-lists.
 
 This is worth doing thoroughly — the 2.102 pass took the catalog from 278 to 466 items, most of the
-gap being content the original single-planet seed save had simply never seen.
+gap being content the original single-planet seed save had simply never seen; v1.4.0 then took it to
+628 with real in-game names and version metadata.
 
 ## 4. Add a fixture
 
@@ -103,3 +108,9 @@ now works — and, if the catalog moved, by how much. Follow [Contributing](Cont
 
 Framing, section count and order, BOM behaviour, and every key in sections 1–9 were unchanged on both
 Steam and Game Pass. The only schema change was **`logisticsPaused` added to section 0**.
+
+## Pending: 2.103
+
+2.103 (the final *Skeo* patch, September 2026) has not been diffed yet. Its changelog lists no new
+items — wheat and cocoa seeds became usable in logistics, which the catalog already allows — but the
+save format still needs confirming with `diff_saves.py`.

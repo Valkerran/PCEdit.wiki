@@ -17,7 +17,7 @@ default the version to `<VersionPrefix>` in the repo-root `Directory.Build.props
 
 | Platform | Command | Output |
 |---|---|---|
-| Linux | `deploy/build-appimage.sh` | `artifacts/PCEdit-<version>-x86_64.AppImage` |
+| Linux | `deploy/build-appimage.sh` | `artifacts/PCEdit-<version>-<build>.x86_64.AppImage` |
 | Windows | `deploy/build-windows.ps1` | `artifacts/PCEdit-<version>-win-x64.zip` |
 | macOS | `deploy/build-macos.sh <rid>` | `artifacts/PCEdit-<version>-macos-{x64,arm64}.zip` |
 
@@ -31,8 +31,14 @@ Pass an explicit version as the last argument (`-Version` for the PowerShell scr
 ## Linux AppImage
 
 Built with [PupNet Deploy](https://github.com/kuiperzone/PupNet-Deploy). Requirements: the .NET 10
-SDK and Python 3; the `KuiperZone.PupNet` global tool and `appimagetool` are downloaded by the script
-if missing. FUSE is not needed at build time.
+SDK and Python 3; the `KuiperZone.PupNet` global tool (pinned version) and `appimagetool` are
+downloaded by the script if missing. FUSE is not needed at build time.
+
+Since **v1.4.1** `appimagetool` is **pinned to a release (1.9.1) and verified against a SHA-256**
+before it is made executable — it used to come from the moving `continuous` tag, unverified. A
+failed or truncated download fails the check, so nothing unverified is ever run. To upgrade, change
+`APPIMAGETOOL_VERSION` and `APPIMAGETOOL_SHA256` in `build-appimage.sh` together (the hash is the
+asset's `digest` on the GitHub release page).
 
 | File in `deploy/` | Purpose |
 |---|---|
@@ -114,10 +120,10 @@ WSLg gives WSL2 a working Wayland + X11 display, so the AppImage opens a GUI the
 
 ```bash
 cd artifacts
-chmod +x PCEdit-*-x86_64.AppImage
-./PCEdit-*-x86_64.AppImage --appimage-extract-and-run
-WAYLAND_DISPLAY= ./PCEdit-*-x86_64.AppImage --appimage-extract-and-run    # force the X11 path
-LANG=ja_JP.UTF-8 ./PCEdit-*-x86_64.AppImage --appimage-extract-and-run    # locale + CJK glyphs
+chmod +x PCEdit-*.AppImage
+./PCEdit-*.AppImage --appimage-extract-and-run
+WAYLAND_DISPLAY= ./PCEdit-*.AppImage --appimage-extract-and-run    # force the X11 path
+LANG=ja_JP.UTF-8 ./PCEdit-*.AppImage --appimage-extract-and-run    # locale + CJK glyphs
 ```
 
 Per run, confirm: the window renders; `Standard-2.json` loads, edits, saves and round-trips; the
@@ -139,7 +145,16 @@ Gate releases on the Ubuntu 22.04 / 24.04 / Fedora / Arch rows being green.
 
 | Job | Steps |
 |---|---|
-| `build-test` | Both test projects · build `PCEdit.Desktop` · publish `linux-x64` and run `verify-app-local-icu.sh` · regenerate the localization satellites and AppStream metadata and **fail on any diff** |
+| `build-test` | Both test projects · build `PCEdit.Desktop` · check the Avalonia build-telemetry targets are **not** imported · publish `linux-x64` and run `verify-app-local-icu.sh` · regenerate the localization satellites, the AppStream metadata and the item catalog and **fail on any diff** |
 | `version-guard` | `<VersionPrefix>` is `X.Y.Z` and not behind the newest release tag |
 
 `.github/workflows/release.yml` builds and publishes the artifacts — see [Releasing](Releasing).
+
+Workflow hardening (v1.4.1):
+
+- Every action is pinned to a **full commit SHA**, with its version in a trailing comment.
+- Tokens are least-privilege: CI is `contents: read`; in the Release workflow only the final
+  `release` job gets `contents: write`, and no checkout keeps a git credential.
+- **Dependabot** (`.github/dependabot.yml`) checks NuGet and GitHub Actions weekly. Avalonia and the
+  test tooling are grouped so they move together; `Microsoft.ICU.ICU4C.Runtime` is excluded, because
+  its version is also the libicu filename suffix and deserves a deliberate distro-matrix run.

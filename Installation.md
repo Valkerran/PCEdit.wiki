@@ -6,7 +6,7 @@ first. Grab the file for your platform from the
 
 | Platform | File | Notes |
 |---|---|---|
-| Linux x86_64 | `PCEdit-<version>-x86_64.AppImage` | Bundles .NET **and** ICU — runs on any distro |
+| Linux x86_64 | `PCEdit-<version>-<build>.x86_64.AppImage` | Bundles .NET **and** ICU — runs on any distro |
 | Windows x64 | `PCEdit-<version>-win-x64.zip` | Unzip, run `PCEdit.exe`. Unsigned → SmartScreen prompt |
 | macOS (Apple Silicon) | `PCEdit-<version>-macos-arm64.zip` | Unsigned `.app` → right-click **Open** on first launch |
 | macOS (Intel) | `PCEdit-<version>-macos-x64.zip` | Same; also runs on Apple Silicon under Rosetta |
@@ -19,23 +19,25 @@ first. Grab the file for your platform from the
 
 ## Linux
 
+The file name carries the release version and a build number — e.g. `PCEdit-1.5.0-16.x86_64.AppImage`.
+
 ```bash
-chmod +x PCEdit-*-x86_64.AppImage
-./PCEdit-*-x86_64.AppImage
+chmod +x PCEdit-*.AppImage
+./PCEdit-*.AppImage
 ```
 
 - **No FUSE on your distro?** Either install it (`libfuse2` on Debian/Ubuntu, `fuse` elsewhere) or
   run without it:
 
   ```bash
-  ./PCEdit-*-x86_64.AppImage --appimage-extract-and-run
+  ./PCEdit-*.AppImage --appimage-extract-and-run
   ```
 
 - **Runtime libraries.** A desktop install already has what the app needs: `libX11`, `libICE`,
   `libSM`, `fontconfig`, `libGL`. Bare container/WSL rootfs images often lack `libICE`/`libSM`, and
   Avalonia loads those at runtime — install them if the app exits with a `DllNotFoundException`.
 - **ICU is bundled** since v1.2.1, so PCEdit starts even on distros with no system `libicu`
-  (openSUSE Tumbleweed, minimal images). That is why the AppImage is 56.5 MB rather than 43.0 MB.
+  (openSUSE Tumbleweed, minimal images). That is why the AppImage is about 56.6 MB rather than 43.0 MB.
 - **CJK menus** (Chinese / Japanese / Korean) rely on the system font fallback — install your
   distro's Noto CJK package (`fonts-noto-cjk`, `google-noto-sans-cjk-fonts`,
   `noto-sans-cjk-fonts`) if text shows as empty boxes.

@@ -61,8 +61,18 @@ _localizer.Format(LocKeys.Teleport_Done, playerName, planetId, position);
 
 ```xml
 <Button Content="{m:Loc Common_Save}" />
-<TextBlock Text="{m:LocFormat About_Version, {Binding Version}}" />
+
+<!-- one argument, bound from the data context -->
+<TextBlock Text="{m:LocFormat Key=Inv_Fallback, Path=InventoryId}" />
+
+<!-- two arguments: {0} from Path, {1} from Path2 (v1.5.0) -->
+<Button AutomationProperties.Name="{m:LocFormat Key=Inventories_MoveA11y, Path=DisplayName, Path2=WorldObjectId}" />
+
+<!-- FallbackKey supplies the text when the first argument is null or empty -->
 ```
+
+`LocFormat` only takes named properties (`Key`, `Path`, `Path2`, `FallbackKey`); a positional
+form does not exist.
 
 > [!IMPORTANT]
 > The markup extensions bind `ILocalizer.Current` through a converter, **not** the string indexer.
