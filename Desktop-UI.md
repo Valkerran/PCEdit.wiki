@@ -9,10 +9,11 @@ interfaces [App Core](App-Core) declares.
 | `Avalonia`, `Avalonia.Desktop`, `Avalonia.Themes.Fluent`, `Avalonia.Fonts.Inter` | The UI framework (kept in lockstep) |
 | `CommunityToolkit.Mvvm` | `ObservableObject`, `[ObservableProperty]`, `[RelayCommand]` |
 | `Microsoft.Extensions.DependencyInjection` | The composition root |
-| `Microsoft.ICU.ICU4C.Runtime` | App-local ICU, **Linux RIDs only** — see [Building & Packaging](Building-and-Packaging) |
+| `Microsoft.ICU.ICU4C.Runtime.linux-x64` | App-local ICU — referenced for every build, but only a `linux-x64` publish carries its libraries and loads them. See [Building & Packaging](Building-and-Packaging) |
 | `Avalonia.BuildServices` | Referenced only to **exclude** it — see below |
 
-Exact versions live in `PCEdit.Desktop.csproj`; Dependabot proposes updates weekly, with the
+Exact versions live in `PCEdit.Desktop.csproj`, and the resolved graph — every transitive package,
+with its content hash — in the committed `packages.lock.json`. Dependabot proposes updates weekly, with the
 Avalonia packages grouped so they move together.
 
 ### No build-time telemetry

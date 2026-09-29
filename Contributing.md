@@ -50,7 +50,9 @@ One commit per completed phase — not one commit for the whole plan. Before eac
 
 1. Build.
 2. Run **both** test projects.
-3. Regenerate any generated file the phase touched:
+3. If you changed a `PackageReference`, run `dotnet restore` and commit the updated
+   `packages.lock.json` files — CI's locked restore rejects the change otherwise.
+4. Regenerate any generated file the phase touched:
 
    ```bash
    python tools/i18n/gen_satellites.py          # CI fails on drift
@@ -88,6 +90,8 @@ entry arrives with the change that fills the version.
 
 ## What CI will check
 
+- Every project's dependencies match its committed `packages.lock.json` — on Linux, Windows and
+  macOS runners.
 - Both test projects pass.
 - `PCEdit.Desktop` builds.
 - A `linux-x64` publish carries app-local ICU.

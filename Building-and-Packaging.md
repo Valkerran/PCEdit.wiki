@@ -10,6 +10,33 @@ dotnet run --project PCEdit.Desktop/PCEdit.Desktop.csproj           # the app
 
 `global.json` pins the SDK feature band (`10.0.4xx`). Tests are in [Testing](Testing).
 
+## NuGet lock files
+
+Since **v1.5.1** every project commits a `packages.lock.json` recording the exact version and
+content hash of every direct and transitive package ([issue #40](https://github.com/Valkerran/PCEdit/issues/40)).
+`Directory.Build.props` turns on **locked mode wherever `CI=true`** — which GitHub sets on every
+runner — so any restore in CI, including the implicit one inside `dotnet build` / `dotnet test`,
+fails with `NU1004` if a project's dependencies drift from its lock file. Locally, restore keeps
+updating the lock as usual.
+
+> [!IMPORTANT]
+> **Changing a `PackageReference` means running `dotnet restore` and committing the updated lock
+> files with it.** CI will reject the change otherwise.
+
+The lock files describe a restore **with no RuntimeIdentifier** (`PCEdit.Desktop` lists its four RIDs
+in `<RuntimeIdentifiers>`, so their graphs are included). A RID-specific restore does not match them
+— it fails in CI and rewrites the lock locally — so every publish restores first and then publishes
+with `--no-restore`. The `deploy/` scripts do this for you; by hand:
+
+```bash
+dotnet restore PCEdit.Desktop/PCEdit.Desktop.csproj
+dotnet publish PCEdit.Desktop/PCEdit.Desktop.csproj --no-restore -c Release -r linux-x64 --self-contained true -o out
+```
+
+A Dependabot PR can occasionally miss a lock file for a project affected only through a
+`ProjectReference` ([dependabot-core#13950](https://github.com/dependabot/dependabot-core/issues/13950)).
+That fails loudly with `NU1004` on the PR; run `dotnet restore` on the branch and commit the lock.
+
 ## Release artifacts
 
 One script per platform, in `deploy/`. All are self-contained (the .NET runtime is bundled) and all
@@ -66,16 +93,23 @@ A self-contained publish does not include ICU: .NET `dlopen()`s the system copy 
 startup on a distro that has none. openSUSE Tumbleweed ships without it, which made the AppImage
 unlaunchable there ([issue #4](https://github.com/Valkerran/PCEdit/issues/4)).
 
-So `PCEdit.Desktop.csproj` references `Microsoft.ICU.ICU4C.Runtime` and sets the
-`System.Globalization.AppLocalIcu` switch **on `linux-*` RIDs only**.
+So `PCEdit.Desktop.csproj` references `Microsoft.ICU.ICU4C.Runtime.linux-x64` and sets the
+`System.Globalization.AppLocalIcu` switch **for the `linux-x64` RID only**.
+
+The *package* is referenced **unconditionally**, and it is the per-RID package rather than the
+`Microsoft.ICU.ICU4C.Runtime` meta-package (since v1.5.1). That keeps restore identical whatever is
+being built, which the [lock files](#nuget-lock-files) depend on: referenced conditionally, the one
+shared restore never included ICU, and a Linux publish that skipped its own restore shipped without
+it. Its libraries live under `runtimes/linux-x64/native`, so Windows and macOS publishes carry none
+of them. The *switch* stays RID-conditional — and must not be widened to other Linux RIDs, since
+this package carries ICU for `linux-x64` only.
 
 > [!WARNING]
 > `<AppLocalIcuVersion>` and the switch value must stay **identical** — the switch *is* the
 > `libicu*.so.<version>` filename suffix. Neither is visible to `ldd` (the load is a `dlopen`), which
 > is why `verify-app-local-icu.sh` guards both, from `build-appimage.sh` and from CI.
 
-Do **not** add the package to the Windows or macOS publish: they use the OS ICU, and it has no `osx`
-RID. Consequences worth knowing: the AppImage grew from ~43 MB to ~56.5 MB, and every distro now gets
+Windows and macOS use the OS ICU. Consequences worth knowing: the AppImage grew from ~43 MB to ~56.5 MB, and every distro now gets
 the same ICU 72 collation and CLDR data rather than whatever the system shipped.
 
 ### Fonts
@@ -96,7 +130,7 @@ deploy/build-windows.ps1
 deploy/build-windows.ps1 -Version 1.2.0
 ```
 
-`dotnet publish -r win-x64 --self-contained`, then `Compress-Archive`. The user unzips and runs
+`dotnet restore`, then `dotnet publish -r win-x64 --self-contained --no-restore`, then `Compress-Archive`. The user unzips and runs
 `PCEdit.exe` — no installer, no .NET prerequisite. DPI awareness comes from
 `PCEdit.Desktop/app.manifest`. **Not code-signed**, so SmartScreen prompts on first run.
 
@@ -107,7 +141,7 @@ deploy/build-macos.sh osx-arm64          # Apple Silicon
 deploy/build-macos.sh osx-x64 1.2.0      # Intel, explicit version
 ```
 
-`dotnet publish -r <rid> --self-contained` into a hand-assembled `PCEdit.app` — publish output in
+`dotnet restore`, then `dotnet publish -r <rid> --self-contained --no-restore` into a hand-assembled `PCEdit.app` — publish output in
 `Contents/MacOS/`, a generated `Info.plist`, and `Contents/Resources/PCEdit.icns` built from the
 512 px icon via `sips` + `iconutil` (skipped on a non-macOS host). Zipped with `ditto`.
 
@@ -145,7 +179,8 @@ Gate releases on the Ubuntu 22.04 / 24.04 / Fedora / Arch rows being green.
 
 | Job | Steps |
 |---|---|
-| `build-test` | Both test projects · build `PCEdit.Desktop` · check the Avalonia build-telemetry targets are **not** imported · publish `linux-x64` and run `verify-app-local-icu.sh` · regenerate the localization satellites, the AppStream metadata and the item catalog and **fail on any diff** |
+| `build-test` | Locked restore · both test projects · build `PCEdit.Desktop` · check the Avalonia build-telemetry targets are **not** imported · publish `linux-x64` and run `verify-app-local-icu.sh` · regenerate the localization satellites, the AppStream metadata and the item catalog and **fail on any diff** |
+| `lock-files-cross-os` | A locked restore on `windows-latest` and `macos-latest`, so a graph that resolves differently per OS fails on the PR rather than mid-release |
 | `version-guard` | `<VersionPrefix>` is `X.Y.Z` and not behind the newest release tag |
 
 `.github/workflows/release.yml` builds and publishes the artifacts — see [Releasing](Releasing).
@@ -156,5 +191,5 @@ Workflow hardening (v1.4.1):
 - Tokens are least-privilege: CI is `contents: read`; in the Release workflow only the final
   `release` job gets `contents: write`, and no checkout keeps a git credential.
 - **Dependabot** (`.github/dependabot.yml`) checks NuGet and GitHub Actions weekly. Avalonia and the
-  test tooling are grouped so they move together; `Microsoft.ICU.ICU4C.Runtime` is excluded, because
+  test tooling are grouped so they move together; the `Microsoft.ICU.ICU4C.Runtime*` packages are excluded, because
   its version is also the libicu filename suffix and deserves a deliberate distro-matrix run.

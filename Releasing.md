@@ -102,3 +102,6 @@ deploy/build-appimage.sh
 deploy/build-windows.ps1
 deploy/build-macos.sh osx-arm64
 ```
+
+Each restores once and then publishes with `--no-restore`, because the committed lock files describe
+a restore with no RuntimeIdentifier — see [Building & Packaging](Building-and-Packaging#nuget-lock-files).
