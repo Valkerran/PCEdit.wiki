@@ -11,7 +11,7 @@ Each has a small interface so it can be substituted in tests or in a host's DI c
 
 | Interface | Implementation | Responsibility |
 |---|---|---|
-| `IPlanetCrafterSaveFileStore` | `PlanetCrafterSaveFileStore` | File I/O — `Load(path)` / `Save(path, save)`, including byte-order-mark handling |
+| `IPlanetCrafterSaveFileStore` | `PlanetCrafterSaveFileStore` | File I/O — `Load(path)` / `Save(path, save)` / `SaveCopy(source, target, save)`, including byte-order-mark handling |
 | `IPlanetCrafterSaveFileSerializer` | `PlanetCrafterSaveFileSerializer` | Splits / joins the ten sections and the framing characters |
 | `IJsonRecordSerializer` | `JsonRecordSerializer` | One section or one list item ⇄ a model, via `System.Text.Json` |
 

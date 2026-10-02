@@ -74,8 +74,8 @@ palette: rust world → blue sky → green biosphere, with a muted biosphere gre
 `RequestedThemeVariant="Default"`, so the app follows the OS theme.
 
 > [!IMPORTANT]
-> The token **keys** are referenced from `PCEdit.App.Core` (`StatusPalette` and the converters).
-> Renaming a token silently breaks the status colours. Keep them stable.
+> The token **keys** are referenced by name from the styles and views, always as
+> `DynamicResource`. Renaming a token silently breaks the status colours. Keep them stable.
 
 `Styles/Controls.axaml` holds the type scale — `h1` (hero), `pageHeading`, `h2` (section),
 `caption`, `micro` — and `Border.headingRule`, the green bar to the left of every section heading.
@@ -111,9 +111,14 @@ The backups deliberately sit under `LocalApplicationData` rather than the `Appli
 `settings.json`: on Windows that is the roaming profile, and megabytes of save copies have no
 business syncing between machines.
 
-`Converters/AppConverters.cs` holds thin `IValueConverter` wrappers over the Core presentation
-helpers (`VitalStatus`, `StatusPalette`) — the classification logic itself stays in Core, where it is
-unit tested.
+`Converters/AppConverters.cs` holds thin `IValueConverter` wrappers; the classification logic
+(`Presentation/VitalStatus`) stays in Core, where it is unit tested. **Colour never comes from a
+converter that resolves a brush** — that keeps the old theme's colour after a live light/dark
+switch (fixed in v1.7.0). Instead `VitalLevelIsConverter`, `StatusKindIsConverter` and
+`EnumIsConverter` set style classes, and `Styles/Controls.axaml` colours them with
+`DynamicResource` (`TextBlock.vitalLow` / `.vitalCritical`, `TextBlock.status` / `.status.success` /
+`.status.error`). When two matching styles set the same property the later one wins, so order them
+general first.
 
 ## Accessibility
 

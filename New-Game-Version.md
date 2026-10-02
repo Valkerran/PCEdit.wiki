@@ -109,8 +109,9 @@ now works — and, if the catalog moved, by how much. Follow [Contributing](Cont
 Framing, section count and order, BOM behaviour, and every key in sections 1–9 were unchanged on both
 Steam and Game Pass. The only schema change was **`logisticsPaused` added to section 0**.
 
-## Pending: 2.103
+## Result for 2.102 → 2.103
 
-2.103 (the final *Skeo* patch, September 2026) has not been diffed yet. Its changelog lists no new
-items — wheat and cocoa seeds became usable in logistics, which the catalog already allows — but the
-save format still needs confirming with `diff_saves.py`.
+Nothing changed (v1.6.0). The same Humble world saved by 2.102 and by 2.103 has identical keys in
+every section, and every item in the 2.103 saves checked (Prime and Humble) already had its name in
+the catalog. Checked on Steam only; `Humble-2.103.json` is the fixture. The game's changelog listed no
+new items — wheat and cocoa seeds became usable in logistics, which the catalog already allowed.

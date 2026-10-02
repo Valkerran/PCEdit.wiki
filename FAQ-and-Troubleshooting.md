@@ -25,9 +25,11 @@ was before PCEdit touched it. If it cannot be written the save still goes ahead,
 safety net rather than a guarantee.
 
 **Does it work with my game version?**
-PCEdit is tested against **2.008** and **2.102** (*Skeo*), on Steam and Xbox / PC Game Pass. The
-format did not change between them beyond one new key. **2.103** (September 2026, the final Skeo
-patch) has not been verified yet. Newer builds will very likely open too; the
+PCEdit is tested against **2.008** and **2.102** (*Skeo*), on Steam and Xbox / PC Game Pass, and
+since **v1.6.0** against **2.103** (September 2026, the final Skeo patch) on Steam. The format did
+not change across them beyond one new key in 2.102; 2.103 changed nothing at all. The Game Pass
+version of 2.103 has not been checked, but has matched Steam in every earlier version. Newer builds
+will very likely open too; the
 parser preserves keys it does not recognise, so it does not lose data it has never seen.
 
 **Does it work with Game Pass / Xbox saves?**
@@ -35,8 +37,9 @@ Yes. Those saves are GUID-named blobs with no extension and no byte-order mark; 
 preserves that framing. See [Save File Locations](Save-File-Locations).
 
 **Can I add an item that isn't in my save?**
-No. PCEdit **moves** existing items between inventories; it does not create or delete them. Terra
-tokens and terraforming values are the two things it grants outright.
+No. PCEdit **moves** existing items between inventories; it does not create them. Terra tokens
+and terraforming values are the two things it grants outright. The only thing that removes items is
+**Repair**, for containers a mod has filled past their size — see below.
 
 **Can I edit multiplayer saves?**
 Yes, with one caveat: only the **host** player's position and planet apply reliably on load. See
@@ -60,7 +63,17 @@ usually a different number; each item shows its own **item id**. The internal **
 item *is*, e.g. `Iron`) appears when you hover an item.
 
 **Where is "Save As"?**
-There isn't one. PCEdit writes back over the file you opened. Copy the file first.
+There isn't one. PCEdit writes back over the file you opened. Copy the file first. The exception is
+**Repair** (since **v1.7.0**), which always writes its result to a new file.
+
+**The game stutters or freezes after I used an inventory-stacking mod**
+A stacking mod keeps each container's size but stores every stacked item, so a container can end up
+holding thousands of items — and the game loads at most 8,000 into one inventory, dropping the rest.
+Since **v1.7.0** PCEdit warns about this on the Overview page and marks those containers on the
+[Inventories](Inventories) page. **Repair…** trims them back to their size, optionally moving the
+item types you choose into free space in your own storage first, and writes the result to **a new
+save file** in the next free save slot. The save you opened is never changed. See
+[Overview & Terraforming](Overview-and-Terraforming#containers-that-need-attention).
 
 **Does it send anything anywhere?**
 No. No network calls, no telemetry, no update check. Since **v1.4.3** building PCEdit from source

@@ -39,8 +39,8 @@ for everyone.
 
 ## Settings file
 
-PCEdit stores exactly two things: your chosen UI language, and whether you have acknowledged the
-disclaimer.
+PCEdit stores exactly three things: your chosen UI language, whether you have acknowledged the
+disclaimer, and (since **v1.7.0**) how the Inventories page shows identical items.
 
 | Platform | Path |
 |---|---|
@@ -48,7 +48,8 @@ disclaimer.
 | Linux / macOS | `~/.config/PCEdit/settings.json` |
 
 It is small, human-readable JSON. Delete it to reset PCEdit to a first-run state — the disclaimer
-will show again and the language returns to following the OS.
+will show again, the language returns to following the OS, and identical items go back to
+*Automatic*. A value PCEdit cannot read falls back to its default.
 
 The only other thing PCEdit writes outside your save folder is the copy it keeps of a save from
 before it first edited it, in a separate folder — see

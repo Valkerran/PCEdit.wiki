@@ -21,6 +21,47 @@ The game version the save was written by is shown at the top of the page. This b
 edit a player's position on the [Teleport](Teleport) page and their tokens on
 [Terra Tokens](Terra-Tokens).
 
+## Containers that need attention
+
+Since **v1.7.0**, a save with containers an unmodded game would never produce gets a banner at the
+top of the page. It counts:
+
+- containers holding **more items than their size** — typical of an inventory-stacking mod, and the
+  usual cause of the game stuttering on load;
+- containers **close to the game's load limit** — more than 7,200 items. The game loads at most 8,000
+  items into one inventory and silently drops the rest.
+
+An unmodded save never shows the banner. **Show them** opens the [Inventories](Inventories) page on
+its **Needs attention** filter.
+
+### Repair
+
+**Repair…** opens a dialog that trims every flagged container:
+
+1. **Keep at most N × each container's size.** 1 (the default) keeps exactly what an unmodded game
+   allows; no container keeps more than 7,200 items, whatever N is. Items are removed from the end of
+   each container's list. An item that holds its own inventory, or an entry PCEdit cannot read, is
+   never removed.
+2. **Move into free storage first** (optional). Tick the item types you want to keep and order them,
+   most important first. They go into free slots in Storage Crates and Lockers **you built**, on the
+   same world, before anything is removed — a crate already holding that type first, then the
+   emptiest. Logistics containers, and containers that came with the map or from a wreck, are never
+   used.
+3. The preview shows how many items will move, how many will be removed, and from how many
+   containers, before anything happens.
+4. **Save repaired copy…** writes the result to **a new file** — by default the next free save slot
+   beside the original (`Standard-3.json` becomes `Standard-4.json`), so it shows up in the game's
+   load list. The copy is then the open file. **The save you opened is never written.** A copy of an
+   Xbox / PC Game Pass save keeps that version's file format.
+
+Repair waits until other unsaved edits are saved: if the copy could not be written, PCEdit reopens
+the original to undo the repair, and those edits would be lost.
+
+> [!TIP]
+> Think of Repair as a reset that gets the save loading again, at the cost of the excess items. Load
+> the repaired copy in the game and check it before deleting anything — the original is still
+> there.
+
 ## Terraforming
 
 Below the players, one collapsible card per planet in the save (the first is expanded on load). Each

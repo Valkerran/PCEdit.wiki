@@ -8,9 +8,10 @@ PCEdit is an unofficial fan tool. It is **not** affiliated with, endorsed by, or
 developers of The Planet Crafter.
 
 > [!WARNING]
-> PCEdit writes over the save file you opened — there is no "Save As". Since **v1.3.0** it copies
-> the original aside before it first writes to a file, but that is a safety net rather than a
-> substitute: **keep your own backup as well.** A bad edit can corrupt a save and lose progress.
+> PCEdit writes over the save file you opened — there is no "Save As" (the one exception is
+> **Repair**, which always writes a new file). Since **v1.3.0** it copies the original aside before
+> it first writes to a file, but that is a safety net rather than a substitute: **keep your own
+> backup as well.** A bad edit can corrupt a save and lose progress.
 > See the [Disclaimer](https://github.com/Valkerran/PCEdit/blob/main/DISCLAIMER.md).
 
 ## Start here
@@ -29,7 +30,7 @@ developers of The Planet Crafter.
 | | |
 |---|---|
 | **Platforms** | Linux (AppImage), Windows (zip), macOS (unsigned `.app`) |
-| **Game versions tested** | The Planet Crafter **2.008** and **2.102** (*Skeo*), Steam and Xbox / PC Game Pass. 2.103 (Sep 2026) not yet verified |
+| **Game versions tested** | The Planet Crafter **2.008** and **2.102** (*Skeo*) on Steam and Xbox / PC Game Pass; **2.103** on Steam (since v1.6.0) |
 | **Languages** | 15 — English (US/UK), French, German, Spanish, Italian, Polish, Portuguese (PT/BR), Russian, Turkish, Japanese, Korean, Chinese (Simplified/Traditional) |
 | **License** | [GNU GPL v3-or-later](https://github.com/Valkerran/PCEdit/blob/main/LICENSE) |
 | **Downloads** | [Latest release](https://github.com/Valkerran/PCEdit/releases/latest) · [all releases](https://github.com/Valkerran/PCEdit/releases) |
@@ -39,8 +40,8 @@ developers of The Planet Crafter.
 
 | Page | What it does | Details |
 |---|---|---|
-| **Overview** | Player summary, and per-planet terraforming levels (oxygen, heat, pressure, plants, insects, animals, purification) | [Overview & Terraforming](Overview-and-Terraforming) |
-| **Inventories** | Browse every inventory in the save, find inventories and items by name or id, move an item from one inventory to another | [Inventories](Inventories) |
+| **Overview** | Player summary, per-planet terraforming levels (oxygen, heat, pressure, plants, insects, animals, purification), and a warning with **Repair** for a save left with over-full containers | [Overview & Terraforming](Overview-and-Terraforming) |
+| **Inventories** | Browse every inventory in the save, find inventories and items by name or id, see which containers you built, move items (or part of a stack) from one inventory to another | [Inventories](Inventories) |
 | **Logistics** | Edit a logistics container's demand groups, supply groups and priority | [Logistics Editor](Logistics-Editor) |
 | **Terra Tokens** | Grant terra tokens to a player | [Terra Tokens](Terra-Tokens) |
 | **Teleport** | Move one player to a landmark, a world's arrival point, or raw X/Y/Z coordinates | [Teleport](Teleport) |

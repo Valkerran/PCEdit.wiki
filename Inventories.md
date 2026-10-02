@@ -14,10 +14,19 @@ Each inventory is one card:
 - **Inventory id** — shown under the label, e.g. *Inventory #88* (since **v1.5.0**). This is the
   inventory's own id, which for most containers is *not* the object number in the label. It is
   left off an unowned inventory, whose label already is its id.
+- **Origin tag** (since **v1.7.0**) — beside the inventory id: **Built by you**, **Map** (placed in
+  the game's map by the developers, there since the world began) or **Wreck** (found in a wreck).
+  Where the save cannot tell — a countertop, fridge or vault can be built or found in a wreck — there
+  is no tag rather than a guess.
 - **Capacity** — `used/size`. The size is the game's slot count for that container. It always shows
-  the container's true fill, even when a search is showing only some of its items.
-- **Items** — icon, name and **item id** (since v1.5.0) for each item inside. Hover an item for its
-  internal type id (`Iron`, `Tree12Seed`, …).
+  the container's true fill, even when a search is showing only some of its items. Since v1.7.0 it
+  is flagged **over-full** when the container holds more items than its size, and **near load
+  limit** past 7,200 items (the game loads at most 8,000 into one inventory). Hover the badge for
+  the counts. See [Overview & Terraforming](Overview-and-Terraforming#containers-that-need-attention)
+  for the Repair.
+- **Items** — icon, name and **item id** (since v1.5.0) for each item inside, or one row per stack
+  of identical items with a count (*Wheat × 1500*) — see *Identical items* below. Hover an item for
+  its internal type id (`Iron`, `Tree12Seed`, …).
 - **Logistics summary** — demand / supply / priority, on logistics containers only. See
   [Logistics Editor](Logistics-Editor).
 
@@ -32,7 +41,7 @@ Three filters, combined:
 | Control | What it does |
 |---|---|
 | **Search** | By name or by id — see below |
-| **Type** | All · Players · Equipment · Containers |
+| **Type** | All · Players · Equipment · Containers · Built by you · Needs attention (shown only when the save has some) |
 | **World** | One planet, or all — shown only on a save that spans more than one world. See [Worlds & Planets](Worlds-and-Planets) |
 
 ### Searching by name
@@ -65,6 +74,21 @@ contains an 8. An id search does **not** also match names, so a bare `100` will 
 Clear the search to see every item again. The list is virtualised, so filtering hundreds of
 inventories stays quick.
 
+## Identical items
+
+Since **v1.7.0** the **Identical items** chips choose how a card lists items that are the same:
+
+| Choice | What it does |
+|---|---|
+| **Automatic** (default) | One row per item, with its id — unless the save has containers that need attention, when identical items are grouped |
+| **Grouped** | One row per stack, with a count |
+| **One by one** | One row per item, with its id |
+
+Items only group when they are truly identical: different genetic traits or growth stay apart. A
+card with more than 500 items is grouped whatever you choose (it says so) — listing one row per item
+on a modded chest of thousands froze the page for seconds. An id search lists the matching items
+one by one, within the same 500 limit. PCEdit remembers your choice.
+
 ## Moving an item
 
 **Move…** on an item opens a picker listing every other inventory in the save with its current
@@ -72,16 +96,22 @@ inventories stays quick.
 has its own search, which accepts names and the same id searches as the page. Choose a destination
 and the item moves.
 
+On a stack, the picker first asks **how many** to move (since **v1.7.0**), with an **All** button.
+Containers that are already full are not offered, and one without room for the number you picked is
+greyed out.
+
 What PCEdit enforces:
 
 - The item leaves the source inventory before it is added to the destination — it is never in two
   places, and never duplicated.
-- A move into an inventory that is **already full** is refused (full destinations are greyed out),
-  with the counts in the message.
+- A move is all or nothing: if the destination has no room for every item you picked, nothing
+  moves, and the message gives the counts. PCEdit never fills a container past its size; moving
+  items *out of* an over-full one is always allowed.
 - The source inventory itself is not offered as a destination.
 
-What PCEdit does *not* do: it does not create items, delete items, or change stack sizes. It moves
-existing objects between inventories. To get an item you do not have, move it from somewhere in the
+What PCEdit does *not* do: it does not create items or change stack sizes, and moving never deletes
+anything. It moves existing objects between inventories. (The one thing that removes items is
+[Repair](Overview-and-Terraforming#repair), for containers a mod has filled past their size.) To get an item you do not have, move it from somewhere in the
 world that does have it.
 
 > [!NOTE]
@@ -95,7 +125,9 @@ moved from, the item disappears from it once the page refreshes.
 ## Screen readers
 
 Each item's **Move** button is announced with the item's name *and* id, so two identical items no
-longer sound the same.
+longer sound the same; on a stack it names the item and the stack size. The capacity badge and the
+origin tag carry their explanation as help text, so a screen reader reads the counts and where the
+container came from.
 
 ## Related
 

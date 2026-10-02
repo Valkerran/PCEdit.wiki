@@ -41,7 +41,8 @@ The Game Pass corruption bug (v1.1.1) has a test per branch:
 |---|---|---|---|---|
 | `Standard-2.json` | 2.008 | Steam | yes | The backward-compatibility regression; single planet |
 | `mini-save.json` | 2.008 | hand-authored | yes | Rare object shapes (`count`, `linkedWo`, container `text`, a logistics container, a deliberately unknown key) |
-| `Humble-2.102.json` | 2.102 | Steam | yes | Current game version, single planet |
+| `Humble-2.102.json` | 2.102 | Steam | yes | Single planet (Humble) |
+| `Humble-2.103.json` | 2.103 | Steam | yes | Current game version: the same Humble world, re-saved by 2.103 |
 | `Interplanetary-2.102.json` | 2.102 | Xbox / Game Pass | **no** | The BOM-less path, and the only multi-planet save |
 
 Rules for handling them:

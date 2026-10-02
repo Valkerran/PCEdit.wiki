@@ -48,6 +48,11 @@ save proceeds: refusing the user's edit because a safety copy failed inverts the
 | Service | What it owns |
 |---|---|
 | `IInventoryEditor` / `InventoryEditor` | Inventory grouping, item moves, logistics config |
+| `ContainerOrigins` | Who placed a container — **Map** (ids 100,000,000–199,999,999, the developers' objects), **Wreck** (wreck-only types, or listed in a procedural instance's `woIdsGenerated`), **Built** (a runtime id of a type never found in wrecks), else **Unknown** |
+| `ItemStackKey` | What makes two items "identical" for a stack row: everything but their id and where they lay (`pos` / `rot` / `planet`) |
+| `IOverflowRepair` / `OverflowRepair` | The Repair: plan and apply trimming over-full inventories to N × size (never past 7,200), after moving ticked types into free storage |
+| `FreeStorage` | Free slots for the Repair: Built `Container1/2/3` only, not logistics, same planet, a crate already holding the type first |
+| `SaveCopyName` | The suggested file name for a repaired copy — the next free `<Mode>-<N>.json` slot, else a `-repaired` suffix |
 | `IPlanetIndex` / `PlanetIndex` | Which worlds exist, and which world a `WorldObject.Planet` hash is |
 | `IItemCatalog` / `ItemCatalog` | `GId` → display name, category icon, logistics flags, game-version metadata |
 | `ILogisticsGroupCatalog` / `LogisticsGroupCatalog` | The logistics pick-lists — a projection of the item catalog's `canDemand` / `canSupply` flags, minus deprecated items (no data file of its own since v1.4.0) |
@@ -60,10 +65,14 @@ save proceeds: refusing the user's edit because a safety copy failed inverts the
 
 - **`BuildInventoryGroups()` is O(n).** It pre-indexes world objects and container → inventory links
   once; a real multi-planet save has ~1,000 inventories and ~12,000 world objects, and the naive
-  nested scan is visibly slow. Each `InventoryGroup` is tagged with an `InventoryKind` (for the page's type filter)
-  and a `PlanetId` resolved via `IPlanetIndex` (for its world filter).
-- **`TryMoveItem`** removes the object from the source inventory *before* adding it to the
-  destination, and refuses a move into an inventory already at `Inventory.Size`.
+  nested scan is visibly slow. Each `InventoryGroup` is tagged with an `InventoryKind` (for the page's type filter),
+  a `PlanetId` resolved via `IPlanetIndex` (for its world filter) and a `ContainerOrigin`. A
+  machine's second (output) inventory is linked through `siIds`, not `liId`; both are indexed,
+  `liId` winning.
+- **`TryMoveItems`** (with `TryMoveItem` as its one-item case) moves items all or none: it changes
+  nothing unless they are all in one source and the destination has room for every one against its
+  stored `Inventory.Size`, so PCEdit never makes an inventory over-full. Moving *out of* an
+  over-full one is always allowed.
 - **`GetDestinationOptions`** builds the Move dialog's list. Each `InventoryOptionView` carries its
   `Kind` and owning container's object id, and has a `Matches()` using `IdSearch`, so the dialog
   and the page search the same way.
@@ -80,6 +89,12 @@ expression that cannot drop a property. `NarrowTo(query)` returns the card to sh
   the true count, so `CapacityLabel` still reads the real fill and `IsNarrowed` drives the
   "Showing N of M items" caption;
 - `null` when nothing matches.
+
+Since v1.7.0 a card's rows are `Stacks` (items grouped by `ItemStackKey`) rather than items. Whether
+a card groups follows the *Identical items* setting (`StackingMode`, stored through
+`IInventoryDisplayStore`); a card over `MaxItemsListedOneByOne` (500) groups regardless. `Fill`
+(`InventoryFill`) is over-full (more items than slots) or near the load limit (over 7,200), and
+drives the capacity badge, the *Needs attention* filter and the Overview banner.
 
 `InventoriesViewModel` builds the full card list once per `Load()` and projects it through
 `NarrowTo` on every filter change; the prebuilt list is never modified.
