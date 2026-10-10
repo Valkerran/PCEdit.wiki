@@ -85,9 +85,6 @@ exactly how v1.2.0 and v1.2.1 came to ship undocumented.
 Call out anything user-visible beyond the fix itself — a size change, a new or dropped runtime
 dependency, a renamed artifact, a raised minimum OS — and say which platforms are **not** affected.
 
-The one exception is a bare *bump for development* after a release, which carries nothing yet; its
-entry arrives with the change that fills the version.
-
 ## What CI will check
 
 - Every project's dependencies match its committed `packages.lock.json` — on Linux, Windows and

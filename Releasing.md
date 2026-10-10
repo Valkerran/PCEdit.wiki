@@ -76,9 +76,8 @@ platform. The same entry belongs in `CHANGELOG.md`, which is what people read be
 > with those numbers, give the reason (it would not start at all on a distro with no system
 > `libicu`), and state that Windows and macOS are unchanged.
 
-**5. Bump again for development.** Raise `<VersionPrefix>` to the next planned version on `main` so
-pre-release builds are not stamped with the shipped version. That bare bump carries **no** changelog
-entry — the entry arrives with the change that fills the version.
+Do **not** bump `<VersionPrefix>` again after the release. It changes only in the PR that makes the
+next release, together with that release's changelog entry.
 
 ## Before you release
 
