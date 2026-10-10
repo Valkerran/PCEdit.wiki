@@ -34,6 +34,10 @@ separator.
 > ordinary JSON string content. A reader that splits on every `@` in the file mis-frames such a save
 > — PCEdit did until **v1.3.0**, and for one placement it dropped part of the file with no error at
 > all.
+>
+> The record separator has the same trap: a `|` only separates records where a line break follows
+> it. A `|` typed into a label ("Iron | Cobalt") is ordinary string content. Until **v1.7.2** PCEdit
+> split on the bare character and could not open such a save.
 
 ### The byte-order mark matters
 
@@ -142,8 +146,14 @@ world an object — and therefore an inventory — belongs to. See
 
 ## Number formatting
 
-The game writes **every decimal with a fractional part**: `1.0`, never `1`. Round-tripping through a
-plain .NET serializer would emit `1` and change the file. `GameDecimalConverter` forces `N.0`.
+The game writes its floating-point values (terraform levels, vital gauges, world modifiers) **with
+a fractional part or an exponent**: `1.0`, never `1`, and sometimes `1E-05` or `-0.0`.
+Round-tripping through a plain .NET serializer would change that text.
+
+Since **v1.7.2** these fields are a `GameNumber`: a `double` plus the exact text the value was read
+with. An unedited number is written back character for character; a number set in code is written
+shortest round-trip, with `.0` added to a whole value. Before v1.7.2 they were `decimal`, which
+rewrote `-0.0` as `0.0` and `1E-05` as `0.00001`, and could not hold a value past about 10²⁸ at all.
 
 ## Unknown keys are preserved, not dropped
 

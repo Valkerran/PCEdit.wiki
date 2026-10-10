@@ -58,7 +58,7 @@ the stored culture, then shows `MainWindow`.
 
 ## Two invariants worth internalising
 
-1. **An unedited load → save is byte-identical.** BOM behaviour, decimal formatting, key order,
+1. **An unedited load → save is byte-identical.** BOM behaviour, number formatting, key order,
    unknown keys and player-typed text are all reproduced. A diff after an edit shows the edit and nothing else. This is
    asserted by the test suite, not merely intended.
 2. **All mutation goes through `ISaveFileWorkspace`.** ViewModels never construct a modified save

@@ -94,9 +94,17 @@ the path in PCEdit's footer against [Save File Locations](Save-File-Locations).
 **My save will not open in PCEdit**
 On versions before **v1.3.0**, an `@` anywhere in a container label, a sign, or a player name was
 enough: that character separates the sections of a save file, and the editor could not tell one of
-those from one you had typed. Update to v1.3.0 or later. If a current version still refuses a save,
-please [open an issue](https://github.com/Valkerran/PCEdit/issues) with your platform and game
-version.
+those from one you had typed. A `|` in the same places did the same until **v1.7.2**, as did a
+terraform level past about 10²⁸. Update to a current version.
+
+Since v1.7.2 PCEdit also refuses a save that is damaged, and says where: the error message on the
+**Open File** page ends with a detail such as
+`Save-file section 4 (inventories), record 2 is not valid: … Path: $.id.` That covers text that is
+not valid UTF-8, an empty value where the game always writes one, and a record with no id. Earlier
+versions opened such a file and made the damage permanent on the next save. The detail is in English
+in every language. If a current version refuses a save the game itself loads, please
+[open an issue](https://github.com/Valkerran/PCEdit/issues) with that message, your platform and
+game version.
 
 **The game says "file error" after editing**
 This was a real bug affecting Xbox / PC Game Pass saves before **v1.1.1** — the editor added a

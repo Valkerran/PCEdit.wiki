@@ -10,7 +10,7 @@ dotnet test PCEdit.App.Core.Tests/PCEdit.App.Core.Tests.csproj
 
 | Project | Covers |
 |---|---|
-| `PCEdit.SaveFileHandler.Tests` | Framing, JSON records, key order, decimal format, BOM behaviour, planet hash |
+| `PCEdit.SaveFileHandler.Tests` | Framing, JSON records, key order, number format, BOM behaviour, planet hash |
 | `PCEdit.App.Core.Tests` | Workspace, inventory editor, codecs, catalogs, ViewModels, localization parity |
 
 ## The load-save invariant
@@ -65,11 +65,12 @@ in — that is what pins the section-order contract.
 ## What else is covered
 
 **Format details**
-`GameDecimalFormatTests` (a whole number serializes as `N.0`), `GameFormatKeyMappingTests` (the
+`GameNumberFormatTests` (an unedited number keeps its exact text; an edited whole number serializes
+as `N.0`), `GameFormatKeyMappingTests` (the
 abbreviated key spellings a symmetric model round-trip cannot catch — `demandGrps`, `supplyGrps`,
 `linkedWo`, `count`, `text`, and `logisticsPaused` being written only when the save had it),
 `WorldObjectConverterTests`, `JsonRecordSerializerTests` (camelCase, null omission, and an
-`InvalidDataException` that names the offending section index).
+`InvalidDataException` that names the offending section, record and key).
 
 **Planet identity**
 `PlanetHashTests` checks the hash against the integers the game actually wrote, including resolving

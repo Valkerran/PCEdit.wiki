@@ -22,7 +22,10 @@ flowchart LR
 
 ### Store
 
-`Load` reads with `File.ReadAllText`, which strips any BOM. `Save` re-checks the **target file's**
+`Load` strips a UTF-8 BOM and decodes **strictly** (v1.7.2): a file that is not valid UTF-8 is
+refused with an `InvalidDataException`, where it used to load with `U+FFFD` substituted and have that
+written back over the original on the next save. A UTF-16 or UTF-32 file is refused the same way.
+`Save` re-checks the **target file's**
 first bytes and writes UTF-8 with a BOM only if the file already had one — or if the path is new
 ("Save As" semantics). That is what keeps Steam saves BOM'd and Game Pass saves BOM-less.
 
@@ -42,11 +45,20 @@ both still found. Splitting on the bare character mis-framed any save with an `@
 [Save File Format](Save-File-Format). A file yielding more than ten sections is now rejected with a
 clear error instead of being read past and silently truncated on the next save.
 
+Records inside a list section split the same way, on a `|` **followed by a line break** (v1.7.2), so
+a `|` in player-typed text stays inside its JSON string.
+
 ### Record serializer
 
 Wraps `System.Text.Json` with camelCase naming and `WhenWritingNull` ignore semantics, wraps a
-`JsonException` in an `InvalidDataException` naming the offending **section index**, and hosts
-`GameDecimalConverter` (every decimal is written with a fractional part — `1.0`, never `1`).
+`JsonException` in an `InvalidDataException`, and hosts the converter for `GameNumber` (see
+[Number formatting](Save-File-Format#number-formatting)).
+
+Since v1.7.2 the error names the **section, record and key** at fault, for example
+`Save-file section 4 (inventories), record 2 is not valid: … Path: $.id.` The section number is the
+zero-based index from the format table; the record number counts from 1. The serializer also runs
+with `RespectNullableAnnotations`, so a JSON `null` in a non-nullable property is rejected, not
+dropped on the next save.
 
 ## Using it
 
@@ -78,6 +90,8 @@ once dropped on every save.
 
 **2. Required vs nullable.** A field the game always writes is a `required` property; a field the
 game may omit is nullable. Get this wrong and either `Save` throws or the field is silently lost.
+Every record `Id` is `required` (v1.7.2): a record with no `id` is refused, where it used to load as
+id 0 and be written back that way.
 
 **3. Version-added fields are nullable.** A key introduced by a newer game build must be nullable
 (`bool?`, not `bool`) so that `WhenWritingNull` omits it — an older save that never had the key does
@@ -118,7 +132,7 @@ replacing that element in the existing list — no root rebuild. In the app laye
 | Type | Purpose |
 |---|---|
 | `PlanetHash.Of(planetId)` | Unity's `GetStableHashCode` — bridges `planetId` ⇄ `WorldObject.planet` |
-| `GameDecimalConverter` | Forces the game's `N.0` decimal formatting |
+| `GameNumber` | A float the game wrote, kept with its original text so an unedited value is written back exactly (v1.7.2; replaced `GameDecimalConverter`) |
 | `WorldObjectConverter` | Key-order-preserving reader/writer for section 3 |
 | `MinimalJsonEncoder` | Escapes only what JSON requires (a quote, a backslash, control characters), so player-typed text such as `Café & Bob's` is written back as-is instead of as `\uXXXX` escapes (v1.7.1) |
 

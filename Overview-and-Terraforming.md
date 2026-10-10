@@ -80,6 +80,10 @@ card holds the planet's terraforming units:
 Type a new value and press **Apply** for that planet. The change goes into memory; press **Save**
 (or `Ctrl+S`) in the header to write the file.
 
+Since **v1.7.2** each box shows the number exactly as the save holds it, so a whole number appears
+as `5.0` and a very large level may appear as `1E+30`. You can type a value in either form. Only the
+levels you change are rewritten; the others keep the text the game wrote.
+
 Values are the raw *unit* totals the game stores, not the "Ti" figures shown in-game — the game
 derives its display from these, so raising a value moves the terraforming stage with it.
 
