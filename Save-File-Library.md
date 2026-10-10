@@ -60,6 +60,17 @@ zero-based index from the format table; the record number counts from 1. The ser
 with `RespectNullableAnnotations`, so a JSON `null` in a non-nullable property is rejected, not
 dropped on the next save.
 
+Since v1.7.3 three more malformed shapes are refused on read, each naming the key:
+
+- **A key that appears twice** (`AllowDuplicateProperties = false`). `WorldObjectConverter` parses
+  the record itself, so the option does not reach it and it checks for itself.
+- **A `null` in any key a model names**, optional keys included. An unknown key holding `null` is
+  still preserved as it came.
+- **A missing key the game always writes** (`[JsonRequired]`, below).
+
+These are read-side checks only: building or editing a model in code and serializing it behaves
+exactly as before.
+
 ## Using it
 
 ```csharp
@@ -92,6 +103,13 @@ once dropped on every save.
 game may omit is nullable. Get this wrong and either `Save` throws or the field is silently lost.
 Every record `Id` is `required` (v1.7.2): a record with no `id` is refused, where it used to load as
 id 0 and be written back that way.
+
+Since v1.7.3 every property on an attribute-driven model is one or the other, never neither: a
+value key the game always writes carries `[JsonRequired]`, so a record without it is refused instead
+of gaining an invented `0` on save. Use `[JsonRequired]`, not C# `required`, for these, so
+initializers in tests and app code are not forced to set them. `ModelRequiredKeyTests` enforces the
+rule for every property, including ones added later. If a real save from some game version turns
+out to lack such a key, make that one key nullable, as `logisticsPaused` was.
 
 **3. Version-added fields are nullable.** A key introduced by a newer game build must be nullable
 (`bool?`, not `bool`) so that `WhenWritingNull` omits it — an older save that never had the key does

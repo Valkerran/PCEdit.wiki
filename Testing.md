@@ -70,7 +70,9 @@ as `N.0`), `GameFormatKeyMappingTests` (the
 abbreviated key spellings a symmetric model round-trip cannot catch — `demandGrps`, `supplyGrps`,
 `linkedWo`, `count`, `text`, and `logisticsPaused` being written only when the save had it),
 `WorldObjectConverterTests`, `JsonRecordSerializerTests` (camelCase, null omission, and an
-`InvalidDataException` that names the offending section, record and key).
+`InvalidDataException` that names the offending section, record and key; duplicate keys, a `null`
+in a modelled key and a missing always-written key are each refused by name), `ModelRequiredKeyTests`
+(every model property is either required or nullable).
 
 **Planet identity**
 `PlanetHashTests` checks the hash against the integers the game actually wrote, including resolving

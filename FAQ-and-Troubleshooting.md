@@ -100,8 +100,14 @@ terraform level past about 10²⁸. Update to a current version.
 Since v1.7.2 PCEdit also refuses a save that is damaged, and says where: the error message on the
 **Open File** page ends with a detail such as
 `Save-file section 4 (inventories), record 2 is not valid: … Path: $.id.` That covers text that is
-not valid UTF-8, an empty value where the game always writes one, and a record with no id. Earlier
-versions opened such a file and made the damage permanent on the next save. The detail is in English
+not valid UTF-8, an empty value where the game always writes one, and a record with no id. Since
+**v1.7.3** it also covers a record that names the same key twice, an empty (`null`) value in any key
+PCEdit knows, and a record missing a value the game always writes. Earlier versions opened such a
+file and made the damage permanent on the next save.
+
+**A save last played in a game version older than 2.008** has not been checked against these rules
+and may lack a value that later versions always write, in which case PCEdit declines it and names
+the missing key. Load it in the current game and save it once, then open it in PCEdit. The detail is in English
 in every language. If a current version refuses a save the game itself loads, please
 [open an issue](https://github.com/Valkerran/PCEdit/issues) with that message, your platform and
 game version.
