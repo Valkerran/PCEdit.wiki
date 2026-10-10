@@ -120,6 +120,7 @@ replacing that element in the existing list — no root rebuild. In the app laye
 | `PlanetHash.Of(planetId)` | Unity's `GetStableHashCode` — bridges `planetId` ⇄ `WorldObject.planet` |
 | `GameDecimalConverter` | Forces the game's `N.0` decimal formatting |
 | `WorldObjectConverter` | Key-order-preserving reader/writer for section 3 |
+| `MinimalJsonEncoder` | Escapes only what JSON requires (a quote, a backslash, control characters), so player-typed text such as `Café & Bob's` is written back as-is instead of as `\uXXXX` escapes (v1.7.1) |
 
 ## The invariant
 

@@ -24,6 +24,7 @@ so that a diff after an edit shows only the edit:
 | `RoundTrip_RealSampleSaveFile_PreservesEveryKeyAndValue` | No key or value lost, ordering aside |
 | `SaveThenLoad_OfAnUnchangedSave_IsByteIdenticalOnDisk` | The same, through real file I/O |
 | `RoundTrip_PreservesKeyOrderCharacterForCharacter` | `WorldObject` key order replayed exactly |
+| `RoundTrip_PlayerTypedText_IsWrittenWithoutEscapes` | Accented, CJK, emoji and HTML-sensitive text is not turned into escapes (v1.7.1) |
 | `Serialize_ReproducesTheGameFraming` | The `\r`, `\r@\r`, `\r@` framing |
 
 ## Byte-order-mark tests
