@@ -60,6 +60,7 @@ save proceeds: refusing the user's edit because a safety copy failed inverts the
 | `WorldObjectIdsCodec` | The inventory `woIds` comma-string — skips entries it cannot read, and carries them through a rewrite untouched |
 | `GroupListCodec` | The `demandGrps` / `supplyGrps` comma-strings |
 | `PositionCodec` | The `"x,y,z"` string shared by player and object positions — use `TryParse` for anything read out of a save |
+| `NumberInput` | The one place typed numbers are parsed (Teleport X/Y/Z, terraform levels, the terra-token amount): invariant culture, `NumberStyles.Float`, so a comma is refused, never read as a thousands separator (v1.7.4) |
 
 ### InventoryEditor
 
@@ -129,6 +130,12 @@ in `Load()` rather than caching it, so switching pages always reflects the lates
 
 The shell calls `Load()` only when a **workspace revision counter** has changed since that page last
 loaded — so navigating back and forth does not rebuild hundreds of inventory cards for nothing.
+
+A page that holds typed input also implements `ViewModels/IRelocalizable` (v1.7.4). On a language
+change the shell calls `Relocalize()` instead of `Load()`: the page refreshes the translated text it
+has baked into its own state and keeps what the user entered. Overview, Teleport and Terra Tokens do;
+the other pages are reloaded. The page on screen is always kept, since every edit advances the
+revision counter and would otherwise mark it stale.
 
 Every `ILoadable` page also takes `INavigationService` and exposes an `OpenFileCommand` for its "no
 file loaded" empty state.

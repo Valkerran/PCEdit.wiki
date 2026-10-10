@@ -5,7 +5,7 @@ Grants terra tokens — the currency spent on unlocking blueprints at the tradin
 ## How to grant
 
 1. Choose a **player** from the dropdown.
-2. Enter an **amount** — a positive whole number.
+2. Enter an **amount** — a positive whole number, digits only (`1000`, not `1,000`).
 3. Press **Grant**.
 
 The page shows the save's current balance and the all-time earned total, both of which update as you

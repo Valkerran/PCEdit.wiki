@@ -91,6 +91,12 @@ Two usual causes: the game was running while you saved (it wrote its own copy ba
 you edited a different file from the one the game loads. Close the game before editing, and check
 the path in PCEdit's footer against [Save File Locations](Save-File-Locations).
 
+**PCEdit refuses a number I typed, such as `12,5`**
+Type decimals with a dot: `12.5`. PCEdit shows and reads numbers in the save's own format in every
+language. Before **v1.7.4** a comma was not refused but silently dropped, so `12,5` became `125`. If
+you teleported a player or set a terraform level using a comma in an earlier version, check the
+value: it may be ten or more times what you meant.
+
 **My save will not open in PCEdit**
 On versions before **v1.3.0**, an `@` anywhere in a container label, a sign, or a player name was
 enough: that character separates the sections of a save file, and the editor could not tell one of

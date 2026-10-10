@@ -16,6 +16,19 @@ Moves **one player** to a position — a landmark, a world's arrival point, or c
 | **Teleport** | Applies the world and coordinates to the selected player, in memory |
 | **Reset to player's current position** | Puts the player's real world and coordinates back into the form |
 
+### Typing coordinates
+
+Write decimals with a **dot**, whatever language PCEdit is set to: `-120.5`, not `-120,5`. The boxes
+show the save's own number format, and since **v1.7.4** a number with a comma is refused with a
+message saying so. Before v1.7.4 a comma was silently dropped, so `-120,5` teleported the player to
+`-1205`: if you teleported with a comma in an earlier version, check where that player is.
+
+A planet id you type under **Other…** has any spaces around it removed.
+
+If a player's saved position cannot be read (a hand-edited or damaged save), X, Y and Z are emptied
+and the page says so. Type coordinates yourself, or pick a landmark; Teleport refuses while a box
+is empty. Changing the player or the destination clears the status line.
+
 ## Landmarks
 
 Below the form is a list of landmarks found **in your own save**: escape pods and teleporters that

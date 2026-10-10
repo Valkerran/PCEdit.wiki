@@ -16,6 +16,10 @@ On first run PCEdit follows the operating system's language; if that language is
 it falls back to English (US). Change it any time from the **language picker in the nav pane** — the
 whole UI re-renders immediately, no restart, and the choice is remembered.
 
+Since **v1.7.4** changing language keeps anything you have typed but not yet applied on the
+Overview (terraform levels), Teleport and Terra Tokens pages. Earlier versions reloaded the page and
+discarded it. Numbers are shown and typed the same way in every language: with a dot for decimals.
+
 > [!NOTE]
 > Everything except English is **AI-translated** and has not been reviewed by a native speaker.
 > Corrections are very welcome — [open an issue](https://github.com/Valkerran/PCEdit/issues) or a
