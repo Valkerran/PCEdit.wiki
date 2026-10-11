@@ -34,6 +34,27 @@ disk, then swaps it in with `File.Move(overwrite: true)`, so an interrupted writ
 truncated save behind. The BOM probe therefore has to read the *original* path, before the swap —
 reading the temp file instead would silently regress the Game Pass path.
 
+Since **v1.8.0** that write is its own public helper, `AtomicFile.WriteAllBytes`, which the app's
+settings store uses too:
+
+- the temp file is `<name>.<guid>.pcedit-tmp`, unique per write, so two writers to one file cannot
+  delete each other's staging file; same-target temp files older than a day are cleared as abandoned;
+- the path is resolved through `RealPath` first, so a save that is a symbolic link is written where
+  it really lives and stays a link;
+- an existing read-only file is refused with `UnauthorizedAccessException` (the swap needs only
+  directory permission on Unix, so it used to replace one);
+- the old file's Unix permission bits are kept, where the file system has them.
+
+`RealPath` follows links one hop at a time from the folder each really sits in. `SaveCopy` compares
+resolved paths, so the "a copy must not overwrite its source" guard holds through a linked folder
+such as Steam's `~/.steam/steam`. It does not canonicalize Windows 8.3 short names or Linux
+case-folding directories.
+
+`Fingerprint(path)` (v1.8.0) returns the real file's size and last-write time, or null when there is
+no file. The app uses it to notice that something else rewrote the save after it was loaded. A save
+the store loaded and that has since been removed is written back with the framing it was loaded
+with, so a Game Pass save cannot gain a BOM that way.
+
 ### Serializer
 
 `Deserialize` is lenient about whitespace and line endings; `Serialize` reproduces the game's framing

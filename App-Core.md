@@ -19,7 +19,10 @@ bool IsDirty { get; }
 string? SaveStatus { get; }
 
 void Load(string path);
+void Close();                 // v1.8.0: unload, discarding unsaved edits
 void Save();
+bool HasChangedOnDisk { get; } // v1.8.0
+void AcceptDiskChange();      // v1.8.0
 
 void MutateUnlocks(Func<SaveFileUnlocks, SaveFileUnlocks> mutate);
 void ReplaceTerraformation(string planetId, Func<PlanetTerraformation, PlanetTerraformation> mutate);
@@ -42,6 +45,17 @@ be reported honestly.
 than once per save, since by the second save the file on disk is already PCEdit's own output and the
 pristine copy is the only one that cannot be reconstructed. A backup that fails is logged and the
 save proceeds: refusing the user's edit because a safety copy failed inverts the priority.
+
+Since **v1.8.0** the workspace also notices a save that changed behind its back. It records the
+file's size and last-write time when it loads and after each of its own writes; `HasChangedOnDisk`
+is true when they no longer match (the game saved, or the file was removed), and `Save` refuses
+while it is. The shell asks the player first and then calls `AcceptDiskChange()`, which also
+re-arms the backup so the newer file on disk is copied aside before it is overwritten. `Save` is a
+plain method: the command behind the Save button lives in the shell's `MainWindowViewModel`. A save
+refused for permissions - which is what a read-only file gives - gets its own status message.
+
+`Close()` unloads the save. The Repair uses it when a repaired copy could not be written *and* the
+original could not be reopened, so repaired data is never left loaded against the original's path.
 
 ## Domain services
 
@@ -161,6 +175,16 @@ The head implements these; Core only ever sees the interface.
 | `IAppVersionInfo` | The running version, for About |
 | `ILanguageStore`, `IDisclaimerGate` | Persist the chosen language and the disclaimer acknowledgement |
 | `ISaveBackupService` | Keep a copy of a save from before PCEdit first wrote to it |
+
+The last two rows are plain file I/O, so since **v1.8.0** their implementations live in Core too,
+where they are tested: `JsonSettingsStore` (re-reads the file before each change, so a second
+PCEdit window's setting is not wiped, and writes through the save library's `AtomicFile`) and
+`FileSaveBackupService` (backups named `name.<hash of the save's full path>.<timestamp>.bak`, five
+kept per save). The head only says where their files go.
+
+Core also holds `UnexpectedErrorReporter` (v1.8.0), which the head hands any exception nothing else
+caught: it is logged and shown in one dialog at a time, and the app keeps running. Its companion
+`QuietTraceListener` writes the log without ever throwing into the caller.
 
 `INavigationService` is deliberately narrow — go to Overview, go to Open File, open the
 select-inventory modal, open the logistics editor, close the modal. No URL routing, no view types.

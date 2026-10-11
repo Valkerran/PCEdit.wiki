@@ -53,11 +53,13 @@ disclaimer, and (since **v1.7.0**) how the Inventories page shows identical item
 
 It is small, human-readable JSON. Delete it to reset PCEdit to a first-run state — the disclaimer
 will show again, the language returns to following the OS, and identical items go back to
-*Automatic*. A value PCEdit cannot read falls back to its default.
+*Automatic*. A value PCEdit cannot read falls back to its default. Since **v1.8.0** the file is
+written in one step, so a crash cannot leave it half-written, and two PCEdit windows no longer
+undo each other's setting changes.
 
-The only other thing PCEdit writes outside your save folder is the copy it keeps of a save from
-before it first edited it, in a separate folder — see
-[FAQ & Troubleshooting](FAQ-and-Troubleshooting). Beyond those two, nothing is persisted: no window
+The only other things PCEdit writes outside your save folder are the copy it keeps of a save from
+before it first edited it and, since **v1.8.0**, a small log file for unexpected errors — see
+[FAQ & Troubleshooting](FAQ-and-Troubleshooting) for both. Beyond those, nothing is persisted: no window
 layout, no recent-files list, no telemetry. PCEdit does not phone home and does not need a network
 connection — and since **v1.4.3** neither does building it from source.
 

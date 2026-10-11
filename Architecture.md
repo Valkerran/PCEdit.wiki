@@ -53,8 +53,8 @@ the stored culture, then shows `MainWindow`.
 | `IDialogService` | `AvaloniaDialogService` |
 | `IScreenReaderAnnouncer` | `AvaloniaScreenReaderAnnouncer` |
 | `IAppVersionInfo` | `AvaloniaAppVersionInfo` |
-| `ILanguageStore`, `IDisclaimerGate`, `IInventoryDisplayStore` | `JsonSettingsStore` |
-| `ISaveBackupService` | `LocalFileSaveBackupService` |
+| `ILanguageStore`, `IDisclaimerGate`, `IInventoryDisplayStore` | `JsonSettingsStore` (in Core since v1.8.0; the head supplies the path) |
+| `ISaveBackupService` | `FileSaveBackupService` (in Core since v1.8.0; the head supplies the folder) |
 
 ## Two invariants worth internalising
 

@@ -20,7 +20,11 @@ From **v1.3.0**, the first time PCEdit saves a file after you open it, the origi
 | macOS | `~/Library/Application Support/PCEdit/backups` — hidden in Finder, so use **Go → Go to Folder** |
 
 The five most recent copies of each save file are kept, and the folder is shown on PCEdit's About
-page. The copy is taken once per file you open rather than once per save, so it is the file as it
+page. Since **v1.8.0** "each save file" means each file in its own folder: a Steam and a Game Pass
+`Survival-1.json` no longer share one limit of five. Copies are named
+`<save name>.<8 characters>.<date-time>.bak`. Copies made by earlier versions have no 8-character
+part; PCEdit leaves those alone and no longer cleans them up, so delete them yourself when you no
+longer want them. The copy is taken once per file you open rather than once per save, so it is the file as it
 was before PCEdit touched it. If it cannot be written the save still goes ahead, so treat it as a
 safety net rather than a guarantee.
 
@@ -118,6 +122,31 @@ in every language. If a current version refuses a save the game itself loads, pl
 [open an issue](https://github.com/Valkerran/PCEdit/issues) with that message, your platform and
 game version.
 
+**"The save file has changed" when I press Save**
+Since **v1.8.0** PCEdit notices when the file was rewritten or removed after you opened it,
+usually because the game saved while PCEdit had it open. **Cancel** leaves the file alone and keeps
+your edits unsaved; reopen the file to pick up what the game wrote. **Overwrite** replaces what is
+on disk with what PCEdit has open, after first backing up the file as it is now. On a network or
+cloud-synced folder that re-stamps files you may see this more often than you should.
+
+**"Save failed: the file is read-only..."**
+Since **v1.8.0** PCEdit refuses to replace a save you have made read-only, on every platform, and
+says so; before that, Linux and macOS replaced it anyway. Make the file writable and save again. The
+same message appears if PCEdit is not allowed to write in that folder.
+
+**"Unexpected error"**
+Since **v1.8.0** an error PCEdit did not expect no longer closes it. Your save and unsaved edits are
+still there; if anything looks wrong afterwards, restart PCEdit. The details are written to a log:
+
+| Platform | File |
+|---|---|
+| Windows | `%LocalAppData%\PCEdit\pcedit.log` |
+| Linux | `~/.local/share/PCEdit/pcedit.log` |
+| macOS | `~/Library/Application Support/PCEdit/pcedit.log` |
+
+The log stays on your computer and is kept to about a megabyte. It contains file paths, so look it
+over before attaching it to a bug report.
+
 **The game says "file error" after editing**
 This was a real bug affecting Xbox / PC Game Pass saves before **v1.1.1** — the editor added a
 byte-order mark that the Game Pass build does not write. Update to a current version and restore your
@@ -167,6 +196,8 @@ macOS is also the least-tested platform — the maintainer has no Mac. Reports w
 - your OS and how you installed PCEdit (AppImage / zip / from source);
 - the **PCEdit version** from the About page;
 - the **game version** and platform (Steam / Game Pass);
-- what you did, what happened, and what you expected.
+- what you did, what happened, and what you expected;
+- since **v1.8.0**, the relevant lines of `pcedit.log` if PCEdit showed "Unexpected error" (see
+  above for where it is; check it for paths you would rather not share).
 
 Please do **not** attach a save file unless asked — they are large and can contain your player name.

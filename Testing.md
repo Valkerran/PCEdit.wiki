@@ -84,7 +84,15 @@ dialog's options), `PlanetIndexTests`, the codec tests, `ItemCatalogTests` /
 `LogisticsGroupCatalogTests` (the embedded JSON parses and every item's category exists),
 `IdSearchTests` and `InventoryGroupTests` (id-prefix matching, text vs id search, narrowing a card to
 its matching items while keeping the true fill), and ViewModel tests for Overview, Inventories, the
-Move dialog (`SelectInventoryViewModelTests`), Teleport and the logistics editor.
+Move dialog (`SelectInventoryViewModelTests`), Teleport and the logistics editor. Since **v1.8.0**
+also `JsonSettingsStoreTests` and `FileSaveBackupServiceTests` (both work in a throwaway folder
+under the temp directory), `UnexpectedErrorReporterTests` and `QuietTraceListenerTests`.
+
+**Atomic writes**
+`AtomicFileTests` (handler tests, v1.8.0) pin the write itself: no temp file left behind, a failed
+write leaves the old bytes, a read-only file is refused, a symbolic link survives and a chain of
+links ends where it really ends, permissions are kept. The link and permission cases return early
+on Windows, where creating a link needs a privilege; CI runs the tests on Linux.
 
 **Localization**
 `LocalizationCatalogTests` enforce key parity across all 15 catalogs, non-empty values, matching

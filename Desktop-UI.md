@@ -30,6 +30,10 @@ quietly re-enabling the reporting.
 
 `Program.cs` → `App.axaml.cs`:
 
+0. Since **v1.8.0**: start the log (`Platform/LogFile` sends `Trace` output to
+   `<LocalApplicationData>/PCEdit/pcedit.log`, rolled to `.old` past 1 MB) and hook unhandled
+   exceptions. On the UI thread they go to Core's `UnexpectedErrorReporter` and are marked handled,
+   so the app and the open save survive; `AppDomain` and unobserved-task errors are only logged.
 1. Build the `IServiceProvider` — Core services as singletons, page ViewModels as singletons, and
    the Avalonia implementations of every platform interface.
 2. Apply the stored UI culture.
@@ -47,8 +51,10 @@ quietly re-enabling the reporting.
 - **Nav pane** — a `ListBox Classes="nav"` bound two-way to `MainWindowViewModel.SelectedNavItem`.
   The selected row shows the terraform-spectrum gradient on its leading edge over a faint tint.
   Below it, the 15-locale language `ComboBox`; in the footer, the loaded file's path.
-- **Content** — a `Grid`: row 0 is the header bar (page title, the primary **Save** button with
-  `HotKey="Ctrl+S"`, and the save/dirty state); row 1 is an error banner, shown only when a page's
+- **Content** — a `Grid`: row 0 is the header bar (page title, the save status, which wraps rather
+  than squeezing the title, the dirty state, and the primary **Save** button with `HotKey="Ctrl+S"`,
+  bound to `MainWindowViewModel.SaveCommand`, which since **v1.8.0** asks before saving over a file
+  that changed on disk); row 1 is an error banner, shown only when a page's
   `Load()` threw, so a malformed save cannot take the app down with the file still open; row 2 is a
   `ContentControl` bound to `CurrentPage`.
 
@@ -57,6 +63,7 @@ quietly re-enabling the reporting.
 - **Closing** — if the workspace is dirty, the close is cancelled and a discard-confirmation dialog
   is shown.
 - **First open** — the disclaimer dialog appears when `IDisclaimerGate.HasAcknowledged` is false.
+  If it cannot be shown, the app closes: the disclaimer is a gate, not a courtesy.
 
 The other page views are pre-built at `Background` priority so the first navigation is not a stall.
 
@@ -104,8 +111,11 @@ Things that will cost you an afternoon if you get them wrong:
 | `IDialogService` | `AvaloniaDialogService` | `MessageDialog` window |
 | `IScreenReaderAnnouncer` | `AvaloniaScreenReaderAnnouncer` | A hidden live-region `TextBlock` |
 | `IAppVersionInfo` | `AvaloniaAppVersionInfo` | Assembly version |
-| `ILanguageStore`, `IDisclaimerGate` | `JsonSettingsStore` | `<ApplicationData>/PCEdit/settings.json` |
-| `ISaveBackupService` | `LocalFileSaveBackupService` | `<LocalApplicationData>/PCEdit/backups` |
+| `ILanguageStore`, `IDisclaimerGate` | `JsonSettingsStore` (Core) | `<ApplicationData>/PCEdit/settings.json` |
+| `ISaveBackupService` | `FileSaveBackupService` (Core) | `<LocalApplicationData>/PCEdit/backups` |
+
+The last two moved into Core in **v1.8.0**; the head keeps only their locations, in
+`Platform/AppPaths` (settings, backups, log).
 
 The backups deliberately sit under `LocalApplicationData` rather than the `ApplicationData` holding
 `settings.json`: on Windows that is the roaming profile, and megabytes of save copies have no

@@ -43,6 +43,10 @@ its exact framing — same byte-order-mark behaviour, same number formatting, un
 The first save after opening a file also copies the original into PCEdit's backups folder (shown on
 the **About** page).
 
+If the game saved the same file while PCEdit had it open, PCEdit says so and asks before writing
+over it (since **v1.8.0**). It is simplest to close the game, or at least leave the world, before
+you edit its save.
+
 Closing the window with unsaved changes asks for confirmation first.
 
 ## 6. Load it in the game
