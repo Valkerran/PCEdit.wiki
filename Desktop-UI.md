@@ -52,7 +52,8 @@ quietly re-enabling the reporting.
   The selected row shows the terraform-spectrum gradient on its leading edge over a faint tint.
   Below it, the 15-locale language `ComboBox`; in the footer, the loaded file's path.
 - **Content** — a `Grid`: row 0 is the header bar (page title, the save status, which wraps rather
-  than squeezing the title, the dirty state, and the primary **Save** button with `HotKey="Ctrl+S"`,
+  than squeezing the title and since **v1.8.2** is green for a save that worked and red for one that
+  did not, the dirty state, and the primary **Save** button with `HotKey="Ctrl+S"`,
   bound to `MainWindowViewModel.SaveCommand`, which since **v1.8.0** asks before saving over a file
   that changed on disk); row 1 is an error banner, shown only when a page's
   `Load()` threw, so a malformed save cannot take the app down with the file still open; row 2 is a

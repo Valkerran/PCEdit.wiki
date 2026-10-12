@@ -1,6 +1,6 @@
 # Architecture
 
-PCEdit is a .NET 10 solution (`PCEdit.slnx`) in three layers plus two test projects. The rule that
+PCEdit is a .NET 10 solution (`PCEdit.slnx`) in three layers plus three test projects. The rule that
 shapes everything: **the save-file library knows nothing about the app, and the app layer knows
 nothing about the UI framework.**
 

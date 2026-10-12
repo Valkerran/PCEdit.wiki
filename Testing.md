@@ -1,11 +1,12 @@
 # Testing
 
-Two xUnit projects. Both must be green before any commit — CI runs both on every push and pull
-request.
+Three xUnit projects. All must be green before any commit — CI runs them on every push and pull
+request, on Linux, Windows and macOS.
 
 ```bash
 dotnet test PCEdit.SaveFileHandler.Tests/PCEdit.SaveFileHandler.Tests.csproj
 dotnet test PCEdit.App.Core.Tests/PCEdit.App.Core.Tests.csproj
+dotnet test PCEdit.Desktop.Tests/PCEdit.Desktop.Tests.csproj    # headless UI tests
 ```
 
 | Project | Covers |
@@ -104,11 +105,37 @@ on Windows, where creating a link needs a privilege; CI runs the tests on Linux.
 (`FakeNavigationService`, `FakeDialogService`, `FakeSaveFileStore`, `FakeSaveBackupService`,
 `FakeScreenReaderAnnouncer`) — no mocking framework. The test stack is xUnit 2 with
 `Microsoft.NET.Test.Sdk` 18 and `xunit.runner.visualstudio` 4; there is no coverage collector.
-Dependabot keeps the two test projects on the same versions through one grouped update.
+Dependabot keeps the test projects on the same versions through one grouped update.
+`PCEdit.Desktop.Tests` is the exception to "xUnit 2": it is on xUnit v3, because Avalonia's headless
+test package is built on it and the two cannot be mixed in one project.
 `Fixtures/WorkspaceFixtures.cs` builds a loaded workspace to drive ViewModels against.
+
+## UI tests
+
+`PCEdit.Desktop.Tests` runs the real main window and dialogs on Avalonia's headless platform, with
+no display. Each test builds a `UiHarness`, which gives it:
+
+- fresh services and a real `MainWindow`;
+- a private folder for settings, backups, the log and a copy of a fixture save, so a test never
+  reads or writes your real PCEdit files;
+- helpers to load the save, make an edit, press Save, and read or click the dialogs that opened.
+
+They cover what only exists in the desktop head: the disclaimer gate, the Save button and its
+status colour, the "save file has changed" prompt, the "Settings not saved" and "Unexpected error"
+dialogs, and the Move dialog's status line being readable by assistive technology.
+
+Two things to know when adding one:
+
+- The app keeps running after an unexpected error, which would let a broken test pass. The harness
+  records any exception that reaches the UI thread and fails the test, unless the test sets
+  `ExpectUnexpectedError`.
+- Each test has its own localizer. Text a view model provides follows it; text bound in XAML with
+  `{m:Loc}` stays in the start-up language, so assert language changes on view-model text.
 
 ## What is not covered
 
-There are no automated UI tests. Anything that only exists in XAML — layout, the theme, the shell's
-navigation — is verified by running the app, and on Linux by the manual checklist and WSL distro
-matrix in [Building & Packaging](Building-and-Packaging).
+Layout, the theme and colours are not asserted: the UI tests check that the right control has the
+right text and style class, not how it is drawn. Those are verified by running the app, and on
+Linux by the manual checklist and WSL distro matrix in
+[Building & Packaging](Building-and-Packaging). The Inventories, Teleport, Terra Tokens and Repair
+pages have view-model tests but no UI tests yet.

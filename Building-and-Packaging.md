@@ -179,8 +179,8 @@ Gate releases on the Ubuntu 22.04 / 24.04 / Fedora / Arch rows being green.
 
 | Job | Steps |
 |---|---|
-| `build-test` | Locked restore · both test projects · build `PCEdit.Desktop` · check the Avalonia build-telemetry targets are **not** imported · publish `linux-x64` and run `verify-app-local-icu.sh` · regenerate the localization satellites, the AppStream metadata and the item catalog and **fail on any diff** |
-| `lock-files-cross-os` | A locked restore on `windows-latest` and `macos-latest`, so a graph that resolves differently per OS fails on the PR rather than mid-release |
+| `build-test` | Locked restore · the three test projects · build `PCEdit.Desktop` · check the Avalonia build-telemetry targets are **not** imported (in the app and in the UI tests) · publish `linux-x64` and run `verify-app-local-icu.sh` · regenerate the localization satellites, the AppStream metadata and the item catalog and **fail on any diff** |
+| `test-cross-os` | A locked restore and the same three test projects on `windows-latest` and `macos-latest`. The restore catches a graph that resolves differently per OS on the PR rather than mid-release; the tests catch file-system and path behaviour that differs from Linux |
 | `version-guard` | `<VersionPrefix>` is `X.Y.Z` and not behind the newest release tag |
 
 `.github/workflows/release.yml` builds and publishes the artifacts — see [Releasing](Releasing).

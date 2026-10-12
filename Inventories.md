@@ -105,7 +105,9 @@ What PCEdit enforces:
 - The item leaves the source inventory before it is added to the destination — it is never in two
   places, and never duplicated.
 - A move is all or nothing: if the destination has no room for every item you picked, nothing
-  moves, and the message gives the counts. PCEdit never fills a container past its size; moving
+  moves, and the message gives the counts. It is shown in red in the Move dialog itself, so you can
+  pick another destination straight away (before **v1.8.2** a second message also opened, saying
+  the same thing). PCEdit never fills a container past its size; moving
   items *out of* an over-full one is always allowed.
 - The source inventory itself is not offered as a destination.
 

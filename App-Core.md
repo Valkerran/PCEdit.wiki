@@ -17,6 +17,7 @@ string? FilePath { get; }
 bool IsLoaded { get; }
 bool IsDirty { get; }
 string? SaveStatus { get; }
+StatusKind SaveStatusKind { get; }   // v1.8.2: Success, Error, or Info when there is none
 
 void Load(string path);
 void Close();                 // v1.8.0: unload, discarding unsaved edits
@@ -122,6 +123,23 @@ drives the capacity badge, the *Needs attention* filter and the Overview banner.
 players). `ResolvePlanetId(int?)` maps a `WorldObject.Planet` hash back to one of them through
 `PlanetHash.Of`. It backs the Inventories **World** filter, the Teleport landmark filter, and the
 Teleport planet dropdown. See [Worlds & Planets](Worlds-and-Planets).
+
+## Reporting errors
+
+Since **v1.8.2** there is one rule for where an error is shown, and a new one picks its surface
+from this table. A dialog and a status line never report the same failure.
+
+| Situation | Surface |
+|---|---|
+| The user's own input was refused and can be corrected in place | Status line on the page (`StatusKind` + `StatusMessage` on the view model) |
+| The outcome of Save, good or bad | Header status, coloured by `ISaveFileWorkspace.SaveStatusKind` |
+| Something failed that the user did not directly ask for, or that changed what is open | Error dialog (`IDialogService.ShowErrorAsync`) |
+| A page could not be shown | Banner under the header |
+
+Every status is announced through `IScreenReaderAnnouncer.Announce(localizer, kind, message)`, the
+only place the "Error: " prefix is added, so an error never depends on colour alone. The announcer
+speaks through a region in the main window; a status line inside a modal that is the only report of
+an error (the Move dialog's) is a live region itself.
 
 ## Page ViewModels
 
