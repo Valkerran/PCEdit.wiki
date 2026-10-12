@@ -55,7 +55,9 @@ It is small, human-readable JSON. Delete it to reset PCEdit to a first-run state
 will show again, the language returns to following the OS, and identical items go back to
 *Automatic*. A value PCEdit cannot read falls back to its default. Since **v1.8.0** the file is
 written in one step, so a crash cannot leave it half-written, and two PCEdit windows no longer
-undo each other's setting changes.
+undo each other's setting changes. Since **v1.8.1**, if the file cannot be written at all (a
+read-only file or folder, a full disk), PCEdit says so in a "Settings not saved" message: the
+change still applies until you close PCEdit, and is gone the next time it starts.
 
 The only other things PCEdit writes outside your save folder are the copy it keeps of a save from
 before it first edited it and, since **v1.8.0**, a small log file for unexpected errors — see

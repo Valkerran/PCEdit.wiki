@@ -44,7 +44,9 @@ be reported honestly.
 `Save` also copies the file aside first, through `ISaveBackupService` — once per file opened rather
 than once per save, since by the second save the file on disk is already PCEdit's own output and the
 pristine copy is the only one that cannot be reconstructed. A backup that fails is logged and the
-save proceeds: refusing the user's edit because a safety copy failed inverts the priority.
+save proceeds: refusing the user's edit because a safety copy failed inverts the priority. Since
+**v1.8.1** the save status is then `Save_OkNoBackup` in place of `Save_Ok`, so the player knows the
+safety copy is missing.
 
 Since **v1.8.0** the workspace also notices a save that changed behind its back. It records the
 file's size and last-write time when it loads and after each of its own writes; `HasChangedOnDisk`
@@ -178,7 +180,8 @@ The head implements these; Core only ever sees the interface.
 
 The last two rows are plain file I/O, so since **v1.8.0** their implementations live in Core too,
 where they are tested: `JsonSettingsStore` (re-reads the file before each change, so a second
-PCEdit window's setting is not wiped, and writes through the save library's `AtomicFile`) and
+PCEdit window's setting is not wiped, writes through the save library's `AtomicFile`, and since
+**v1.8.1** raises `WriteFailed` when a write fails, which the shell shows in an error dialog) and
 `FileSaveBackupService` (backups named `name.<hash of the save's full path>.<timestamp>.bak`, five
 kept per save). The head only says where their files go.
 

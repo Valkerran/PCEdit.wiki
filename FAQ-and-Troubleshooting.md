@@ -26,7 +26,9 @@ page. Since **v1.8.0** "each save file" means each file in its own folder: a Ste
 part; PCEdit leaves those alone and no longer cleans them up, so delete them yourself when you no
 longer want them. The copy is taken once per file you open rather than once per save, so it is the file as it
 was before PCEdit touched it. If it cannot be written the save still goes ahead, so treat it as a
-safety net rather than a guarantee.
+safety net rather than a guarantee. Since **v1.8.1** PCEdit tells you when that happens: the
+message beside the Save button reads "Saved, but PCEdit could not make its backup copy first."
+instead of "Saved."
 
 **Does it work with my game version?**
 PCEdit is tested against **2.008** and **2.102** (*Skeo*), on Steam and Xbox / PC Game Pass, and
