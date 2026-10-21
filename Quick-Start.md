@@ -38,7 +38,7 @@ Each page applies its change **into memory only**. The header shows unsaved chan
 
 ## 5. Save
 
-Press **Save** in the header (or `Ctrl+S`). PCEdit writes back over the file you opened, preserving
+Press **Save** in the header (or `Ctrl+S`; `Cmd+S` on macOS). PCEdit writes back over the file you opened, preserving
 its exact framing — same byte-order-mark behaviour, same number formatting, unknown keys untouched.
 The first save after opening a file also copies the original into PCEdit's backups folder (shown on
 the **About** page).

@@ -35,7 +35,7 @@ per-player statistics, not who can spend them.
 
 - The amount must be positive. There is no "take tokens away" — grant only.
 - Grants stack: press **Grant** twice for twice the tokens.
-- The change is in memory until you press **Save** (`Ctrl+S`) in the header.
+- The change is in memory until you press **Save** (`Ctrl+S`; `Cmd+S` on macOS) in the header.
 
 ## Related
 

@@ -120,8 +120,8 @@ no display. Each test builds a `UiHarness`, which gives it:
   reads or writes your real PCEdit files;
 - helpers to load the save, make an edit, press Save, and read or click the dialogs that opened.
 
-They cover what only exists in the desktop head: the disclaimer gate, the Save button and its
-status colour, the "save file has changed" prompt, the "Settings not saved" and "Unexpected error"
+They cover what only exists in the desktop head: the disclaimer gate, the Save button, its
+shortcut on the platform's command key and its status colour, the "save file has changed" prompt, the "Settings not saved" and "Unexpected error"
 dialogs, and the Move dialog's status line being readable by assistive technology.
 
 Two things to know when adding one:

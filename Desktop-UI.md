@@ -53,9 +53,11 @@ quietly re-enabling the reporting.
   Below it, the 15-locale language `ComboBox`; in the footer, the loaded file's path.
 - **Content** — a `Grid`: row 0 is the header bar (page title, the save status, which wraps rather
   than squeezing the title and since **v1.8.2** is green for a save that worked and red for one that
-  did not, the dirty state, and the primary **Save** button with `HotKey="Ctrl+S"`,
+  did not, the dirty state, and the primary **Save** button,
   bound to `MainWindowViewModel.SaveCommand`, which since **v1.8.0** asks before saving over a file
-  that changed on disk); row 1 is an error banner, shown only when a page's
+  that changed on disk; its shortcut is a window `KeyBinding` on the platform's command key, Cmd+S on
+  macOS and Ctrl+S elsewhere, since **v1.8.4** - before that it was Ctrl+S everywhere, which did
+  nothing on a Mac); row 1 is an error banner, shown only when a page's
   `Load()` threw, so a malformed save cannot take the app down with the file still open; row 2 is a
   `ContentControl` bound to `CurrentPage`.
 

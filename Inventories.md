@@ -121,7 +121,7 @@ world that does have it.
 > game will honour it. Moving an item into a *machine's* inventory (a crafting or processing
 > station) is legal too, but the machine may not do anything sensible with an item it never expects.
 
-The change is in memory until you press **Save** (`Ctrl+S`). If a search had narrowed the card you
+The change is in memory until you press **Save** (`Ctrl+S`; `Cmd+S` on macOS). If a search had narrowed the card you
 moved from, the item disappears from it once the page refreshes.
 
 ## Screen readers

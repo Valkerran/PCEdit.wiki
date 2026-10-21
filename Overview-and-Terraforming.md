@@ -78,7 +78,7 @@ card holds the planet's terraforming units:
 | Purification | Only on planets that have it — see below |
 
 Type a new value and press **Apply** for that planet. The change goes into memory; press **Save**
-(or `Ctrl+S`) in the header to write the file.
+(or `Ctrl+S`; `Cmd+S` on macOS) in the header to write the file.
 
 Since **v1.7.2** each box shows the number exactly as the save holds it, so a whole number appears
 as `5.0` and a very large level may appear as `1E+30`. You can type a value in either form. Only the

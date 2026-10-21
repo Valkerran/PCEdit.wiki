@@ -35,7 +35,7 @@ not get quietly rewritten by an editor that is older than your game.
 
 ## Applying
 
-**Apply** writes the three fields back to that inventory in memory; **Save** (`Ctrl+S`) writes the file.
+**Apply** writes the three fields back to that inventory in memory; **Save** (`Ctrl+S`; `Cmd+S` on macOS) writes the file.
 Nothing else about the container is touched — its contents, size and position are untouched.
 
 ## Related
