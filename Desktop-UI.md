@@ -117,6 +117,11 @@ Things that will cost you an afternoon if you get them wrong:
 | `ILanguageStore`, `IDisclaimerGate` | `JsonSettingsStore` (Core) | `<ApplicationData>/PCEdit/settings.json` |
 | `ISaveBackupService` | `FileSaveBackupService` (Core) | `<LocalApplicationData>/PCEdit/backups` |
 
+Since **v1.8.5**, `MainWindowAccessor.ActiveWindow()` follows visible owned windows to the
+innermost open dialog, even when a native picker has temporarily taken activation away.
+`AvaloniaDialogService` and `AvaloniaFilePickerService` share this lookup, so error and
+confirmation messages open over the calling dialog and closing a message leaves that dialog open.
+
 The last two moved into Core in **v1.8.0**; the head keeps only their locations, in
 `Platform/AppPaths` (settings, backups, log).
 

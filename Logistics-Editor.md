@@ -19,7 +19,9 @@ Each list holds item group ids. Add one either by:
 
 Two conveniences match the game's own behaviour:
 
-- **Select all** adds every known group; **Clear** empties the list.
+- **Select all** adds every known group. Since **v1.8.5**, it also keeps any groups already
+  present that the catalog does not know, including ids you typed yourself, on both demand and
+  supply lists. **Clear** empties the list.
 - When a list holds every known group it collapses to a single **Everything** entry.
 
 Removing a group takes it off the list; the container stops demanding or supplying it.

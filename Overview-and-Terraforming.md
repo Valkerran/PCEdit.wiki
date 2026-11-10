@@ -54,6 +54,12 @@ its **Needs attention** filter.
    load list. The copy is then the open file. **The save you opened is never written.** A copy of an
    Xbox / PC Game Pass save keeps that version's file format.
 
+Since **v1.8.5**, repair treats repeated references to one item as one item when choosing
+excess. An excess id shared by several containers is counted and moved only once. If any
+world-object record with that id owns an inventory, the item is protected; several container
+records sharing one storage inventory do not multiply its free space. Repeated references to
+retained items are left untouched: repair does not normalize all damaged data.
+
 Repair waits until other unsaved edits are saved: if the copy could not be written, PCEdit reopens
 the original to undo the repair, and those edits would be lost.
 
