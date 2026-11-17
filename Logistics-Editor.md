@@ -15,7 +15,9 @@ Each list holds item group ids. Add one either by:
 - **picking from the list** — 212 known groups with friendly names, from the bundled
   [item catalog](Item-Catalog) (items the game has retired are left out); or
 - **typing a raw id** — the pick-list is deliberately not exhaustive, so anything the game knows
-  and PCEdit does not is still enterable by hand.
+  and PCEdit does not is still enterable by hand. Since **v1.8.8** commas separate ids, so typing
+  or pasting `A,B` adds two groups — the save stores the list with commas, so that is what it would
+  have become anyway.
 
 Two conveniences match the game's own behaviour:
 
@@ -39,6 +41,7 @@ not get quietly rewritten by an editor that is older than your game.
 
 **Apply** writes the three fields back to that inventory in memory; **Save** (`Ctrl+S`; `Cmd+S` on macOS) writes the file.
 Nothing else about the container is touched — its contents, size and position are untouched.
+Since **v1.8.8**, Apply with nothing changed writes nothing, so the save is not marked as edited.
 
 ## Related
 

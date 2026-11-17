@@ -23,7 +23,9 @@ Each inventory is one card:
   is flagged **over-full** when the container holds more items than its size, and **near load
   limit** past 7,200 items (the game loads at most 8,000 into one inventory). Hover the badge for
   the counts. See [Overview & Terraforming](Overview-and-Terraforming#containers-that-need-attention)
-  for the Repair.
+  for the Repair. Since **v1.8.8** the badge, the Move picker and Repair all count a container's
+  items the same way: only items that really exist, each once — so a damaged save listing a
+  missing item, or the same item twice, no longer reads differently in each place.
 - **Items** — icon, name and **item id** (since v1.5.0) for each item inside, or one row per stack
   of identical items with a count (*Wheat × 1500*) — see *Identical items* below. Hover an item for
   its internal type id (`Iron`, `Tree12Seed`, …).
@@ -42,7 +44,7 @@ Three filters, combined:
 |---|---|
 | **Search** | By name or by id — see below |
 | **Type** | All · Players · Equipment · Containers · Built by you · Needs attention (shown only when the save has some) |
-| **World** | One planet, or all — shown only on a save that spans more than one world. See [Worlds & Planets](Worlds-and-Planets) |
+| **World** | One planet, or all — shown only on a save that spans more than one world. Since **v1.8.8** it stays on your planet after a move or a logistics edit. See [Worlds & Planets](Worlds-and-Planets) |
 
 ### Searching by name
 
@@ -110,6 +112,8 @@ What PCEdit enforces:
   the same thing). PCEdit never fills a container past its size; moving
   items *out of* an over-full one is always allowed.
 - The source inventory itself is not offered as a destination.
+- If a damaged save lists the item in the destination already, the move just takes it out of the
+  source: it ends up listed once and uses no extra slot (since **v1.8.8**).
 
 What PCEdit does *not* do: it does not create items or change stack sizes, and moving never deletes
 anything. It moves existing objects between inventories. (The one thing that removes items is

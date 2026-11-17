@@ -145,7 +145,7 @@ deploy/build-macos.sh osx-x64 1.2.0      # Intel, explicit version
 `Contents/MacOS/`, a generated `Info.plist`, and `Contents/Resources/PCEdit.icns` built from the
 512 px icon via `sips` + `iconutil` (skipped on a non-macOS host). Zipped with `ditto`.
 
-**Not signed or notarised**, so Gatekeeper quarantines it; `LSMinimumSystemVersion` is 11.0. The
+**Not signed or notarised**, so Gatekeeper quarantines it; `LSMinimumSystemVersion` is 12.0 (since v1.8.6, matching Avalonia's native minimum). The
 `macos-latest` runners are Apple Silicon, so `osx-x64` is a self-contained cross-publish.
 
 ## Verifying a Linux build

@@ -59,7 +59,7 @@ notarised**, so Gatekeeper quarantines it. On first launch, right-click the app 
 xattr -dr com.apple.quarantine /Applications/PCEdit.app
 ```
 
-Minimum macOS version is 11.0.
+Minimum macOS version is 12.0 (Monterey), since **v1.8.6** — Avalonia's own native minimum.
 
 ## Run from source
 
