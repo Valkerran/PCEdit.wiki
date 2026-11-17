@@ -10,8 +10,9 @@ happily overwrite your edit. Then copy the save somewhere safe; see
 
 ## 2. Launch PCEdit and acknowledge the disclaimer
 
-On first run PCEdit shows a one-time disclaimer ("use at your own risk, back up your saves"). The
-acknowledgement is remembered in [settings](Languages-and-Settings).
+On first run PCEdit shows a one-time disclaimer ("use at your own risk, back up your saves"). Click
+its button to acknowledge it; that is remembered in [settings](Languages-and-Settings). Closing it any
+other way does not count, so it shows again next time (since **v1.8.9**).
 
 The window is a nav pane on the left, the current page on the right, and a header bar with the
 **Save** button and the current file's state.

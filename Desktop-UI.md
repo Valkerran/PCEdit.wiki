@@ -64,9 +64,12 @@ quietly re-enabling the reporting.
 `MainWindow.axaml.cs` handles two things itself:
 
 - **Closing** — if the workspace is dirty, the close is cancelled and a discard-confirmation dialog
-  is shown.
+  is shown. Since **v1.8.9** only one at a time: a close request while it is open (a second Alt+F4,
+  the taskbar's Close) is cancelled and ignored.
 - **First open** — the disclaimer dialog appears when `IDisclaimerGate.HasAcknowledged` is false.
-  If it cannot be shown, the app closes: the disclaimer is a gate, not a courtesy.
+  If it cannot be shown, the app closes: the disclaimer is a gate, not a courtesy. Since **v1.8.9**
+  `ShowDisclaimerAsync` returns whether its button was clicked, and only that acknowledges it; closed
+  with the title-bar ✕ or Escape, it shows again next launch.
 
 The other page views are pre-built at `Background` priority so the first navigation is not a stall.
 
@@ -143,9 +146,16 @@ general first.
 Not an afterthought, and worth preserving in any change:
 
 - Status messages are announced through `IScreenReaderAnnouncer`, errors with an error prefix.
+  A live region speaks only when its text changes, so since **v1.8.9** a repeated message is cleared
+  and set again on the next tick, and is heard every time.
+- Every dialog closes with **Escape** (since **v1.8.9** for Move, Logistics and Repair, whose Cancel
+  buttons carry `IsCancel`). In the logistics editor, Escape in an open suggestion list closes just
+  the list first.
 - Expanders carry a spoken hint describing their current state.
 - Controls that need one have an explicit accessible name (the `*A11y` string keys). An item's
-  **Move** button names the item *and* its id, so identical items are distinguishable.
+  **Move** button names the item *and* its id, so identical items are distinguishable. Two controls
+  of the same kind on one dialog get different names — the logistics editor's demand and supply
+  boxes and clear buttons (v1.8.9) — because a screen reader hears no layout.
 - The type scale and the status palette are designed to stay legible in both themes.
 
 ## Running it

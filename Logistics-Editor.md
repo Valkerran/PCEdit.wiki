@@ -43,6 +43,13 @@ not get quietly rewritten by an editor that is older than your game.
 Nothing else about the container is touched — its contents, size and position are untouched.
 Since **v1.8.8**, Apply with nothing changed writes nothing, so the save is not marked as edited.
 
+## Keyboard and screen readers
+
+**Escape** closes the editor without applying anything; with a suggestion list open, it closes just
+the list first (since **v1.8.9**). The demand and supply lists' **Add a group** boxes and their
+"Everything" ✕ buttons are named separately for screen readers ("Add a demand group", "Remove every
+supply group", …), so the two lists cannot be confused by ear.
+
 ## Related
 
 - [Inventories](Inventories) — where the editor is launched from

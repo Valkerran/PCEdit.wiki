@@ -68,7 +68,9 @@ connection — and since **v1.4.3** neither does building it from source.
 ## The disclaimer
 
 Shown once on first run, and again if the disclaimer text itself is materially revised (the
-acknowledgement records which version you accepted). It was revised in **v1.3.0** to describe the
+acknowledgement records which version you accepted). Only its button acknowledges it: since
+**v1.8.9**, closing it with the window's ✕ or Escape leaves it unacknowledged, so it shows again
+next launch. It was revised in **v1.3.0** to describe the
 copy PCEdit now keeps, so it appears once more when you upgrade. Its wording is the single source shared by the
 app, the Linux store listing, and the repository's
 [DISCLAIMER.md](https://github.com/Valkerran/PCEdit/blob/main/DISCLAIMER.md).

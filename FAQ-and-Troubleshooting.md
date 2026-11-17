@@ -92,6 +92,12 @@ the [Privacy](https://github.com/Valkerran/PCEdit#privacy) section of the README
 The file must be a Planet Crafter save. On Game Pass, `container.NNN` is the WGS index, not a save —
 try the largest GUID-named blob instead.
 
+**"PCEdit can only use files on this computer"**
+The file you picked, or the folder you chose for a repaired copy, has no path on this computer — a
+network or cloud location reached through the file picker, for example. PCEdit reads and writes
+saves by path, so copy the save to a local folder first. Before **v1.8.9** such a pick simply did
+nothing, as if you had cancelled.
+
 **I opened it, but the game does not show my changes**
 Two usual causes: the game was running while you saved (it wrote its own copy back over yours), or
 you edited a different file from the one the game loads. Close the game before editing, and check

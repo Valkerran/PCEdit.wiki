@@ -100,7 +100,7 @@ and the item moves.
 
 On a stack, the picker first asks **how many** to move (since **v1.7.0**), with an **All** button.
 Containers that are already full are not offered, and one without room for the number you picked is
-greyed out.
+greyed out. **Escape** closes the picker without moving anything (since **v1.8.9**).
 
 What PCEdit enforces:
 
@@ -133,7 +133,8 @@ moved from, the item disappears from it once the page refreshes.
 Each item's **Move** button is announced with the item's name *and* id, so two identical items no
 longer sound the same; on a stack it names the item and the stack size. The capacity badge and the
 origin tag carry their explanation as help text, so a screen reader reads the counts and where the
-container came from.
+container came from. The Move picker's search box is named for screen readers (since **v1.8.9**),
+and moving the same item twice in a row is announced both times.
 
 ## Related
 
