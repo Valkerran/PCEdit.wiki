@@ -33,7 +33,7 @@ Each inventory is one card:
   [Logistics Editor](Logistics-Editor).
 
 Items whose type PCEdit has no friendly name for show the **raw type id** and a generic icon. That
-is rare now — the bundled catalog names 628 items — and they are perfectly editable either way; the
+is rare now — the bundled catalog names 636 items — and they are perfectly editable either way; the
 name is cosmetic. See [Item Catalog](Item-Catalog).
 
 ## Finding an inventory or an item

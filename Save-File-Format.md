@@ -5,7 +5,7 @@ Everything PCEdit knows about the on-disk shape of a Planet Crafter save. This p
 
 > [!NOTE]
 > Reverse-engineered from real saves on game versions **2.008** and **2.102**, Steam and Xbox / PC
-> Game Pass, and **2.103** on Steam. It is not documentation from the developers, and nothing here is guaranteed to survive
+> Game Pass, and **2.103** and **2.104** on Steam. It is not documentation from the developers, and nothing here is guaranteed to survive
 > a future game build.
 
 ## The file as a whole
@@ -169,6 +169,7 @@ This is what lets PCEdit open a save from a game build it has never seen without
 |---|---|---|
 | 2.008 | 2.102 (*Skeo*) | **One key**: `logisticsPaused` added to section 0. Framing, section count and order, BOM behaviour, and every key in sections 1–9 unchanged — on both Steam and Game Pass. |
 | 2.102 | 2.103 | **Nothing.** The same world saved by 2.102 and by 2.103 has identical keys in every section (Steam; no 2.103 Game Pass save has been checked). |
+| 2.103 | 2.104 | **Nothing.** A 2.104 Prime save has the same keys as a 2.103 one in every section and round-trips byte-identical (Steam only). |
 
 A version-added field is modelled as **nullable**, so a save written before the field existed does
 not gain it on save and keeps round-tripping byte for byte. Apply that rule to every future addition.
@@ -183,7 +184,7 @@ Real saves live in the repo as test fixtures. All are byte-exact and marked `-te
 
 | Fixture | Game | Platform | BOM | Shape |
 |---|---|---|---|---|
-| `Standard-2.json` | 2.008 | Steam | yes | Single planet (Prime) — the backward-compat regression |
+| `Standard-2.json` | 2.103 | Steam | yes | Single planet (Prime). Replaced its 2.008 original in September 2026 |
 | `mini-save.json` | 2.008 | hand-authored | yes | The rare object shapes + a deliberately unknown key |
 | `Humble-2.102.json` | 2.102 | Steam | yes | Single planet (Humble) |
 | `Humble-2.103.json` | 2.103 | Steam | yes | The same Humble world, re-saved by 2.103 |

@@ -41,10 +41,10 @@ The Game Pass corruption bug (v1.1.1) has a test per branch:
 
 | Fixture | Game | Platform | BOM | Role |
 |---|---|---|---|---|
-| `Standard-2.json` | 2.008 | Steam | yes | The backward-compatibility regression; single planet |
+| `Standard-2.json` | 2.103 | Steam | yes | Single planet (Prime). Replaced its 2.008 original in September 2026, so `mini-save.json` is the only 2.008 fixture |
 | `mini-save.json` | 2.008 | hand-authored | yes | Rare object shapes (`count`, `linkedWo`, container `text`, a logistics container, a deliberately unknown key) |
 | `Humble-2.102.json` | 2.102 | Steam | yes | Single planet (Humble) |
-| `Humble-2.103.json` | 2.103 | Steam | yes | Current game version: the same Humble world, re-saved by 2.103 |
+| `Humble-2.103.json` | 2.103 | Steam | yes | The same Humble world, re-saved by 2.103 |
 | `Interplanetary-2.102.json` | 2.102 | Xbox / Game Pass | **no** | The BOM-less path, and the only multi-planet save |
 
 Rules for handling them:

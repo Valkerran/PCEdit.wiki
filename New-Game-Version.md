@@ -115,3 +115,12 @@ Nothing changed (v1.6.0). The same Humble world saved by 2.102 and by 2.103 has 
 every section, and every item in the 2.103 saves checked (Prime and Humble) already had its name in
 the catalog. Checked on Steam only; `Humble-2.103.json` is the fixture. The game's changelog listed no
 new items — wheat and cocoa seeds became usable in logistics, which the catalog already allowed.
+
+## Result for 2.103 → 2.104
+
+Nothing changed in the format (v1.8.10). A Steam 2.104 Prime save has the same keys as the 2.103
+`Standard-2.json` in every section and round-trips byte-identical. It held one id the catalog lacked,
+`SpaceMultiplierPurification` (a launched purification booster rocket); the game ships no English
+name for it, so it is "Space Purification Multiplier" after its siblings. The same pass compared
+the catalog with the game's own name table and added the seven ids it names that the catalog did
+not. Checked on Steam only; no 2.104 save has been added as a fixture.

@@ -6,7 +6,7 @@ file — and an id PCEdit does not know still loads, still edits, and still move
 
 | File | Contents | Used by |
 |---|---|---|
-| `PCEdit.App.Core/Data/ItemCatalog.json` | 628 items in 17 categories | [Inventories](Inventories) — item name + category icon · [Logistics Editor](Logistics-Editor) — the demand / supply pick-list |
+| `PCEdit.App.Core/Data/ItemCatalog.json` | 636 items in 17 categories | [Inventories](Inventories) — item name + category icon · [Logistics Editor](Logistics-Editor) — the demand / supply pick-list |
 
 It is an embedded resource read through `IItemCatalog`. `ILogisticsGroupCatalog` is a projection of
 the same data, not a separate file: the logistics pick-list is every item flagged `canDemand` /
@@ -92,7 +92,8 @@ tables and re-run.
 History: the catalog was seeded from a single *Prime* save (278 items), grew to 466 for the 2.102
 release once Humble / Toxicity / Aqualis / Selenea saves were mined, and reached 628 in **v1.4.0**,
 when every item was matched to its real in-game name and backfilled from the developer changelog.
-Every item id in the repository's sample saves is now named. See [New Game Version](New-Game-Version).
+**v1.8.10** added 8 more (636) for game 2.104: the purification booster rocket and seven ids the
+game's own name table lists. Every item id in the repository's sample saves is now named. See [New Game Version](New-Game-Version).
 
 ## Icons
 
@@ -106,7 +107,12 @@ A missing item name is one of the easiest useful contributions:
 
 1. Run `report_missing.py` against your save, or note the raw type id from the Inventories page
    (hover an item to see it).
-2. Add an entry to the `ITEMS` table in `gen_catalog.py`, matching the game's own wording:
+2. Add an entry to the `ITEMS` table in `gen_catalog.py`, matching the game's own wording. The
+   authority is the game's English name table, `GROUP_NAME_<id>` records inside
+   `Planet Crafter_Data/resources.assets` (fields separated by `*`; English is the third). Fan sites
+   that derive names from the ids (`Seed T0`, `Skin- T01`) are not a reliable source. A few internal
+   ids have no English entry at all, such as the space multiplier rockets; name those after their
+   siblings.
 
    ```python
    ("Uranim", ("Uranium", "ore")),   # the game's own spelling of the id

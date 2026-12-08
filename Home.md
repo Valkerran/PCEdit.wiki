@@ -30,7 +30,7 @@ developers of The Planet Crafter.
 | | |
 |---|---|
 | **Platforms** | Linux (AppImage), Windows (zip), macOS (unsigned `.app`) |
-| **Game versions tested** | The Planet Crafter **2.008** and **2.102** (*Skeo*) on Steam and Xbox / PC Game Pass; **2.103** on Steam (since v1.6.0) |
+| **Game versions tested** | The Planet Crafter **2.008** and **2.102** (*Skeo*) on Steam and Xbox / PC Game Pass; **2.103** on Steam (since v1.6.0); **2.104** on Steam (since v1.8.10) |
 | **Languages** | 15 — English (US/UK), French, German, Spanish, Italian, Polish, Portuguese (PT/BR), Russian, Turkish, Japanese, Korean, Chinese (Simplified/Traditional) |
 | **License** | [GNU GPL v3-or-later](https://github.com/Valkerran/PCEdit/blob/main/LICENSE) |
 | **Downloads** | [Latest release](https://github.com/Valkerran/PCEdit/releases/latest) · [all releases](https://github.com/Valkerran/PCEdit/releases) |

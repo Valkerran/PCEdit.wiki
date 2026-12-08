@@ -32,9 +32,10 @@ instead of "Saved."
 
 **Does it work with my game version?**
 PCEdit is tested against **2.008** and **2.102** (*Skeo*), on Steam and Xbox / PC Game Pass, and
-since **v1.6.0** against **2.103** (September 2026, the final Skeo patch) on Steam. The format did
-not change across them beyond one new key in 2.102; 2.103 changed nothing at all. The Game Pass
-version of 2.103 has not been checked, but has matched Steam in every earlier version. Newer builds
+since **v1.6.0** against **2.103** (September 2026) and since **v1.8.10** against **2.104** on Steam.
+The format did not change across them beyond one new key in 2.102; 2.103 and 2.104 changed nothing at
+all. The Game Pass versions of 2.103 and 2.104 have not been checked, but Game Pass has matched Steam
+in every earlier version. Newer builds
 will very likely open too; the
 parser preserves keys it does not recognise, so it does not lose data it has never seen.
 
@@ -53,8 +54,8 @@ Yes, with one caveat: only the **host** player's position and planet apply relia
 
 **Why is an item showing a raw id instead of a name?**
 That is the item's internal *type id* (the game's own names are often odd — uranium is `Uranim`),
-shown because the bundled catalog has no friendly name for it. Since **v1.4.0** the catalog names
-628 items, including every item in the sample saves, so this is uncommon; it can still happen with
+shown because the bundled catalog has no friendly name for it. The catalog names 636 items
+(since **v1.8.10**), including every item in the sample saves, so this is uncommon; it can still happen with
 content from a newer game build. It is fully editable regardless. See [Item Catalog](Item-Catalog) —
 adding a name is a small pull request.
 
