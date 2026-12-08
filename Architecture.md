@@ -75,5 +75,5 @@ dotnet test  PCEdit.App.Core.Tests/PCEdit.App.Core.Tests.csproj
 dotnet run --project PCEdit.Desktop/PCEdit.Desktop.csproj
 ```
 
-`global.json` pins the SDK feature band (`10.0.4xx`). See [Testing](Testing) and
+`global.json` pins the SDK exactly (`10.0.404`, since v1.9.0). See [Testing](Testing) and
 [Building & Packaging](Building-and-Packaging).

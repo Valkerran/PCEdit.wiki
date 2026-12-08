@@ -63,21 +63,23 @@ _localizer.Format(LocKeys.Teleport_Done, playerName, planetId, position);
 <Button Content="{m:Loc Common_Save}" />
 
 <!-- one argument, bound from the data context -->
-<TextBlock Text="{m:LocFormat Key=Inv_Fallback, Path=InventoryId}" />
+<TextBlock Text="{m:LocFormat Key=Inv_Fallback, Arg={Binding InventoryId}}" />
 
-<!-- two arguments: {0} from Path, {1} from Path2 (v1.5.0) -->
-<Button AutomationProperties.Name="{m:LocFormat Key=Inventories_MoveA11y, Path=DisplayName, Path2=WorldObjectId}" />
+<!-- two arguments: {0} from Arg, {1} from Arg2 -->
+<Button AutomationProperties.Name="{m:LocFormat Key=Inventories_MoveA11y, Arg={Binding DisplayName}, Arg2={Binding WorldObjectId}}" />
 
 <!-- FallbackKey supplies the text when the first argument is null or empty -->
 ```
 
-`LocFormat` only takes named properties (`Key`, `Path`, `Path2`, `FallbackKey`); a positional
-form does not exist.
+`LocFormat` only takes named properties (`Key`, `Arg`, `Arg2`, `FallbackKey`); a positional
+form does not exist. `Arg` and `Arg2` are bindings, checked against the view's `x:DataType` at
+build time; before v1.9.0 they were the property-name strings `Path` and `Path2`.
 
 > [!IMPORTANT]
 > The markup extensions bind `ILocalizer.Current` through a converter, **not** the string indexer.
-> Avalonia's reflection binding does not re-read an `[key]` path on an `Item[]` notification, so a
-> binding written the obvious way would go stale the moment the user switches language.
+> Avalonia does not re-read an `[key]` path on an `Item[]` notification, so a binding written the
+> obvious way would go stale the moment the user switches language. The extensions build their
+> binding in code with `CompiledBinding.Create` (since v1.9.0), so it works under Native AOT.
 
 The same rule applies in ViewModels: a status message is stored as a **key plus its arguments** and
 re-formatted on `CultureChanged`, never as a finished string.

@@ -8,7 +8,7 @@ dotnet build PCEdit.SaveFileHandler/PCEdit.SaveFileHandler.csproj   # fast inner
 dotnet run --project PCEdit.Desktop/PCEdit.Desktop.csproj           # the app
 ```
 
-`global.json` pins the SDK feature band (`10.0.4xx`). Tests are in [Testing](Testing).
+`global.json` pins the SDK exactly (`10.0.404`, `rollForward: disable`, since v1.9.0): the SDK decides the Native AOT compiler packages the lock files record. Tests are in [Testing](Testing).
 
 ## NuGet lock files
 
@@ -39,8 +39,16 @@ That fails loudly with `NU1004` on the PR; run `dotnet restore` on the branch an
 
 ## Release artifacts
 
-One script per platform, in `deploy/`. All are self-contained (the .NET runtime is bundled) and all
-default the version to `<VersionPrefix>` in the repo-root `Directory.Build.props`.
+One script per platform, in `deploy/`. All default the version to `<VersionPrefix>` in the
+repo-root `Directory.Build.props`.
+
+Since **v1.9.0** every build is **Native AOT** (`PublishAot` in `PCEdit.Desktop.csproj`,
+[#182](https://github.com/Valkerran/PCEdit/issues/182)): one native executable plus Avalonia's
+native libraries, no .NET runtime. A publish needs the platform's C toolchain — Linux `clang` +
+`zlib1g-dev`, Windows the MSVC C++ build tools, macOS the Xcode command-line tools — and builds
+only for the OS it runs on. CI packages the Windows and macOS builds with these scripts on every
+push, starts them (`tools/ci/smoke_start.py`: still running after 10 s, nothing in `pcedit.log`)
+and keeps the zips as run artifacts for a week.
 
 | Platform | Command | Output |
 |---|---|---|
@@ -80,10 +88,12 @@ The AppStream file is regenerated from the string catalog by `tools/i18n/gen_met
 
 ### The glibc rule
 
-An AppImage does **not** bundle glibc. Build on the **oldest practical base** so the bundled runtime
-links against an old glibc and still runs on newer distros:
+An AppImage does **not** bundle glibc, and the Native AOT executable is linked against the **build
+host's** glibc. Built on Ubuntu 22.04 it needs **glibc 2.34** — the documented floor since v1.9.0
+(v1.8.10 and earlier ran a prebuilt runtime that needed 2.27):
 
-- Release artifacts come from the CI job on **`ubuntu-22.04`**.
+- Release artifacts come from the CI job on **`ubuntu-22.04`**, and `build-appimage.sh` fails if
+  the extracted AppImage needs a newer glibc than 2.34.
 - A build from a rolling or bleeding-edge distro (or WSL Ubuntu 24.04) raises the floor silently and
   breaks older targets. Use those to build *for testing*, never to ship.
 
@@ -109,6 +119,10 @@ this package carries ICU for `linux-x64` only.
 > `libicu*.so.<version>` filename suffix. Neither is visible to `ldd` (the load is a `dlopen`), which
 > is why `verify-app-local-icu.sh` guards both, from `build-appimage.sh` and from CI.
 
+Under Native AOT (v1.9.0) the switch is compiled into the executable, and ICU is loaded by bare
+file name before `Main`, so the executable carries a `$ORIGIN` runpath (`LinkerArg` in the csproj)
+to find the libraries beside it. `verify-app-local-icu.sh` checks the runpath too.
+
 Windows and macOS use the OS ICU. Consequences worth knowing: the AppImage grew from ~43 MB to ~56.5 MB, and every distro now gets
 the same ICU 72 collation and CLDR data rather than whatever the system shipped.
 
@@ -130,7 +144,7 @@ deploy/build-windows.ps1
 deploy/build-windows.ps1 -Version 1.2.0
 ```
 
-`dotnet restore`, then `dotnet publish -r win-x64 --self-contained --no-restore`, then `Compress-Archive`. The user unzips and runs
+`dotnet restore`, then `dotnet publish -r win-x64 --no-restore` (Native AOT), then `Compress-Archive`. The user unzips and runs
 `PCEdit.exe` — no installer, no .NET prerequisite. DPI awareness comes from
 `PCEdit.Desktop/app.manifest`. **Not code-signed**, so SmartScreen prompts on first run.
 
@@ -141,12 +155,12 @@ deploy/build-macos.sh osx-arm64          # Apple Silicon
 deploy/build-macos.sh osx-x64 1.2.0      # Intel, explicit version
 ```
 
-`dotnet restore`, then `dotnet publish -r <rid> --self-contained --no-restore` into a hand-assembled `PCEdit.app` — publish output in
+`dotnet restore`, then `dotnet publish -r <rid> --no-restore` (Native AOT) into a hand-assembled `PCEdit.app` — publish output in
 `Contents/MacOS/`, a generated `Info.plist`, and `Contents/Resources/PCEdit.icns` built from the
 512 px icon via `sips` + `iconutil` (skipped on a non-macOS host). Zipped with `ditto`.
 
 **Not signed or notarised**, so Gatekeeper quarantines it; `LSMinimumSystemVersion` is 12.0 (since v1.8.6, matching Avalonia's native minimum). The
-`macos-latest` runners are Apple Silicon, so `osx-x64` is a self-contained cross-publish.
+`macos-latest` runners are Apple Silicon, so `osx-x64` is a cross-architecture Native AOT publish (built at release time only).
 
 ## Verifying a Linux build
 

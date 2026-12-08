@@ -1,12 +1,12 @@
 # Installation
 
-Every download is **self-contained** — the .NET runtime is bundled, so nothing needs installing
+Every download is a **native build** (Native AOT, since v1.9.0) — nothing needs installing
 first. Grab the file for your platform from the
 [latest release](https://github.com/Valkerran/PCEdit/releases/latest).
 
 | Platform | File | Notes |
 |---|---|---|
-| Linux x86_64 | `PCEdit-<version>-<build>.x86_64.AppImage` | Bundles .NET **and** ICU — runs on any distro |
+| Linux x86_64 | `PCEdit-<version>-<build>.x86_64.AppImage` | Carries its own ICU. Needs **glibc 2.34+** (Ubuntu 22.04, Debian 12, Fedora 35, RHEL 9 or newer) |
 | Windows x64 | `PCEdit-<version>-win-x64.zip` | Unzip, run `PCEdit.exe`. Unsigned → SmartScreen prompt |
 | macOS (Apple Silicon) | `PCEdit-<version>-macos-arm64.zip` | Unsigned `.app` → right-click **Open** on first launch |
 | macOS (Intel) | `PCEdit-<version>-macos-x64.zip` | Same; also runs on Apple Silicon under Rosetta |
@@ -36,8 +36,12 @@ chmod +x PCEdit-*.AppImage
 - **Runtime libraries.** A desktop install already has what the app needs: `libX11`, `libICE`,
   `libSM`, `fontconfig`, `libGL`. Bare container/WSL rootfs images often lack `libICE`/`libSM`, and
   Avalonia loads those at runtime — install them if the app exits with a `DllNotFoundException`.
+- **glibc 2.34 or newer** since v1.9.0 (Ubuntu 22.04, Debian 12, Fedora 35, RHEL / Rocky 9,
+  openSUSE Leap 16, any current rolling distro). On Ubuntu 20.04, Debian 11, RHEL / Rocky 8 or
+  openSUSE Leap 15, use [v1.8.10](https://github.com/Valkerran/PCEdit/releases/tag/v1.8.10): the
+  native build is linked against the glibc of the Ubuntu 22.04 machine that builds it.
 - **ICU is bundled** since v1.2.1, so PCEdit starts even on distros with no system `libicu`
-  (openSUSE Tumbleweed, minimal images). That is why the AppImage is about 56.6 MB rather than 43.0 MB.
+  (openSUSE Tumbleweed, minimal images).
 - **CJK menus** (Chinese / Japanese / Korean) rely on the system font fallback — install your
   distro's Noto CJK package (`fonts-noto-cjk`, `google-noto-sans-cjk-fonts`,
   `noto-sans-cjk-fonts`) if text shows as empty boxes.
@@ -63,8 +67,8 @@ Minimum macOS version is 12.0 (Monterey), since **v1.8.6** — Avalonia's own na
 
 ## Run from source
 
-Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download) (the repo pins the `10.0.4xx`
-feature band in `global.json`).
+Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download) (the repo pins SDK `10.0.404`
+exactly in `global.json`).
 
 ```bash
 git clone https://github.com/Valkerran/PCEdit.git

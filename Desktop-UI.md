@@ -75,8 +75,10 @@ The other page views are pre-built at `Background` priority so the first navigat
 
 ## ViewLocator
 
-`ViewLocator` maps `PCEdit.App.Core.ViewModels.XxxViewModel` → `PCEdit.Desktop.Views.XxxView` and
-**caches the view per ViewModel instance**. Since page ViewModels are singletons, re-navigating does
+`ViewLocator` maps each `PCEdit.App.Core.ViewModels.XxxViewModel` to its `PCEdit.Desktop.Views.XxxView`
+in an explicit `switch` (since v1.9.0 — Native AOT cannot create a view by type name, so a new page
+needs a line there; `LocalizedBindingTests` fails until it has one) and **caches the view per
+ViewModel instance**. Since page ViewModels are singletons, re-navigating does
 not rebuild the visual tree.
 
 ## Theme and styles
@@ -98,15 +100,17 @@ palette: rust world → blue sky → green biosphere, with a muted biosphere gre
 Things that will cost you an afternoon if you get them wrong:
 
 - Avalonia 12 uses `xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"` — **not** `2009`.
-- **Compiled bindings are off** (`AvaloniaUseCompiledBindingsByDefault=false`); bindings are
-  reflection-based.
+- **Compiled bindings are on** (`AvaloniaUseCompiledBindingsByDefault=true`, since v1.9.0): every
+  view and `DataTemplate` declares `x:DataType`, and a wrong path fails the build. A binding that
+  leaves its data context casts its way back:
+  `$parent[UserControl].((vm:InventoriesViewModel)DataContext).MoveStackCommand`.
 - The Inventories list is a `ListBox` and **must not** be wrapped in a `ScrollViewer` — a wrapping
   scroll viewer gives it infinite height and defeats virtualization. On a real save that is the
   difference between instant and unusable.
 - `TextBox` placeholder text is `PlaceholderText`, not the obsolete `Watermark`.
-- Localized text uses the `{m:Loc Key}` / `{m:LocFormat Key=…, Path=…}` markup extensions, which
-  bind `ILocalizer.Current` through a converter so text re-reads live on a language change.
-  `LocFormat` takes a second argument through `Path2` (v1.5.0). See [Localization](Localization).
+- Localized text uses the `{m:Loc Key}` / `{m:LocFormat Key=…, Arg={Binding …}}` markup extensions,
+  which bind `ILocalizer.Current` through a converter so text re-reads live on a language change.
+  `LocFormat` takes a second argument through `Arg2` (`Path` / `Path2` before v1.9.0). See [Localization](Localization).
 
 ## Platform implementations
 
