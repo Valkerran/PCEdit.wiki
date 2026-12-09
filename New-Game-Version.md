@@ -124,3 +124,22 @@ Nothing changed in the format (v1.8.10). A Steam 2.104 Prime save has the same k
 name for it, so it is "Space Purification Multiplier" after its siblings. The same pass compared
 the catalog with the game's own name table and added the seven ids it names that the catalog did
 not. Checked on Steam only; no 2.104 save has been added as a fixture.
+
+## Result for 2.104 → 2.206 (Magnetaris DLC)
+
+The first format change since 2.102 (v1.10.0; full audit in [#202](https://github.com/Valkerran/PCEdit/issues/202)). Checked on six Steam saves, one per
+start world, against the same worlds saved by 2.102 / 2.103:
+
+- **`playerGaugeToxic` was renamed `playerGaugeDamages`** in every save, on every planet. The old key
+  was required, so v1.9.0 refused every 2.206 save ([#197](https://github.com/Valkerran/PCEdit/issues/197)). Both spellings are now optional.
+- **The no-purification sentinel became float.MinValue** (`-3.4028234663852887e38`, was `-1.0`),
+  which showed a bogus Purification row until any negative value was treated as "none" ([#198](https://github.com/Valkerran/PCEdit/issues/198)).
+- **`unitMagneticStabilizationLevel`** (Magnetaris's level) and **`specificUnlocks`** were added to
+  every terraformation record; the level is now editable on the Overview ([#199](https://github.com/Valkerran/PCEdit/issues/199)).
+- `hunger` and `liPlanet` appeared on world objects; preserved in place.
+- **58 new content ids** plus 17 unnamed variants were catalogued from the game's name table ([#200](https://github.com/Valkerran/PCEdit/issues/200)).
+
+The renamed key is the lesson: a required key that a build renames stops the load outright, so diff
+a new build's saves before releasing against it. Open questions — what the damage gauge measures on
+Magnetaris, a Game Pass 2.206 save, logistics use of the new items — are in [#201](https://github.com/Valkerran/PCEdit/issues/201).
+`Magnetaris-2.206.json` is the fixture.

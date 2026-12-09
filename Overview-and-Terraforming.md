@@ -12,7 +12,7 @@ One row per player in the save, showing:
 | Name, and whether they are the **host** | `name`, `host` |
 | **Location** — planet and position | `planetId`, `playerPosition` |
 | **Progress** — objects crafted and terra tokens earned | `totalCraftedObjects`, `totalTerraTokenEarned` |
-| **Gauges** — oxygen, thirst, health, toxicity | `playerGauge*` |
+| **Gauges** — oxygen, thirst, health, toxicity | `playerGauge*` (toxicity is `playerGaugeToxic` up to game 2.104, `playerGaugeDamages` from 2.206) |
 
 The gauges are colour-coded by the same thresholds everywhere in the app (healthy / warning /
 critical), so a player in trouble is obvious at a glance.
@@ -82,6 +82,7 @@ card holds the planet's terraforming units:
 | Insects | |
 | Animals | |
 | Purification | Only on planets that have it — see below |
+| Magnetic stabilization | Only on Magnetaris (game 2.206, since **v1.10.0**) — see below |
 
 Type a new value and press **Apply** for that planet. The change goes into memory; press **Save**
 (or `Ctrl+S`; `Cmd+S` on macOS) in the header to write the file.
@@ -100,10 +101,19 @@ derives its display from these, so raising a value moves the terraforming stage 
 
 ### Purification
 
-Planets where purification does not apply store `-1`. PCEdit recognises that, hides the row on those
-planets, and writes the `-1` back untouched when you apply the other values. Do not try to
-"initialise" it to `0` — that would make the game treat the planet as having a purification stage it
-does not have.
+Planets where purification does not apply store a negative marker: `-1` up to game 2.104, and
+`-3.4028234663852887e38` (the smallest 32-bit float) from 2.206. PCEdit recognises either — since
+**v1.10.0**, any negative value — hides the row on those planets, and writes the marker back
+untouched when you apply the other values. Do not try to "initialise" it to `0` — that would make
+the game treat the planet as having a purification stage it does not have.
+
+### Magnetic stabilization
+
+Game 2.206 (the Magnetaris DLC) added a magnetic stabilization level to every planet. Only Magnetaris
+uses it; every other planet holds the same `-3.4028234663852887e38` marker as purification. Since
+**v1.10.0** the row shows only where the level is 0 or more, follows the same rules as the other
+levels, and is written back untouched when hidden. A save from before 2.206 has no such level and
+does not gain one.
 
 ### What a big jump does
 

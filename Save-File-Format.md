@@ -5,7 +5,7 @@ Everything PCEdit knows about the on-disk shape of a Planet Crafter save. This p
 
 > [!NOTE]
 > Reverse-engineered from real saves on game versions **2.008** and **2.102**, Steam and Xbox / PC
-> Game Pass, and **2.103** and **2.104** on Steam. It is not documentation from the developers, and nothing here is guaranteed to survive
+> Game Pass, and **2.103**, **2.104** and **2.206** on Steam. It is not documentation from the developers, and nothing here is guaranteed to survive
 > a future game build.
 
 ## The file as a whole
@@ -72,16 +72,21 @@ the opened-instance seed and timer, and — **new in 2.102** — `logisticsPause
 One record per planet:
 
 `planetId`, `unitOxygenLevel`, `unitHeatLevel`, `unitPressureLevel`, `unitPlantsLevel`,
-`unitInsectsLevel`, `unitAnimalsLevel`, `unitPurificationLevel`.
+`unitInsectsLevel`, `unitAnimalsLevel`, `unitPurificationLevel`, and — **new in 2.206** —
+`unitMagneticStabilizationLevel` and `specificUnlocks` (a bool, `false` on every planet seen so far;
+meaning unknown, preserved).
 
-`unitPurificationLevel` is **`-1` on planets where purification does not apply** — a sentinel, not a
-value, and PCEdit preserves it as such.
+`unitPurificationLevel` is **negative on planets where purification does not apply** — `-1` up to
+2.104, `-3.4028234663852887e38` (float.MinValue) from 2.206 — a sentinel, not a value, and PCEdit
+preserves it as such. `unitMagneticStabilizationLevel` uses the float.MinValue sentinel on every
+planet but Magnetaris.
 
 ## Section 2 — Players
 
 Identity (`id`, `name`, `host`), location (`planetId`, `playerPosition`, rotation), the four gauges
 (oxygen, thirst, health, toxicity), and per-player statistics such as `totalCraftedObjects` and
-`totalTerraTokenEarned`.
+`totalTerraTokenEarned`. The toxicity gauge is `playerGaugeToxic` up to 2.104 and
+`playerGaugeDamages` from 2.206; each save keeps the spelling it was written with.
 
 ## Section 3 — World objects
 
@@ -161,7 +166,9 @@ Every model carries a `[JsonExtensionData]` catch-all, so any key the game write
 not model survives a load → save untouched. On `WorldObject` the custom converter goes further and
 re-emits unknown keys **in their original position**.
 
-This is what lets PCEdit open a save from a game build it has never seen without corrupting it.
+This is what lets PCEdit open a save from a game build it has never seen without corrupting it — as
+long as the build only *adds* keys. A key PCEdit requires that the build renames or drops still stops
+the load: that is how 1.9.0 refused every 2.206 save (`playerGaugeToxic`, [#197](https://github.com/Valkerran/PCEdit/issues/197)).
 
 ## Game versions
 
@@ -170,6 +177,7 @@ This is what lets PCEdit open a save from a game build it has never seen without
 | 2.008 | 2.102 (*Skeo*) | **One key**: `logisticsPaused` added to section 0. Framing, section count and order, BOM behaviour, and every key in sections 1–9 unchanged — on both Steam and Game Pass. |
 | 2.102 | 2.103 | **Nothing.** The same world saved by 2.102 and by 2.103 has identical keys in every section (Steam; no 2.103 Game Pass save has been checked). |
 | 2.103 | 2.104 | **Nothing.** A 2.104 Prime save has the same keys as a 2.103 one in every section and round-trips byte-identical (Steam only). |
+| 2.104 | 2.206 (*Magnetaris*) | **Section 2:** `playerGaugeToxic` renamed `playerGaugeDamages` in every save, on every planet. **Section 1:** `unitMagneticStabilizationLevel` and `specificUnlocks` added; the no-purification sentinel became float.MinValue. **Section 3:** `hunger` (on `DNASequence`) and `liPlanet` (on `InterplanetaryExchangePlatform1`) seen for the first time. Every other section unchanged (Steam; no 2.206 Game Pass save has been checked). |
 
 A version-added field is modelled as **nullable**, so a save written before the field existed does
 not gain it on save and keeps round-tripping byte for byte. Apply that rule to every future addition.
@@ -189,6 +197,7 @@ Real saves live in the repo as test fixtures. All are byte-exact and marked `-te
 | `Humble-2.102.json` | 2.102 | Steam | yes | Single planet (Humble) |
 | `Humble-2.103.json` | 2.103 | Steam | yes | The same Humble world, re-saved by 2.103 |
 | `Interplanetary-2.102.json` | 2.102 | Xbox / Game Pass | **no** | Prime + Aqualis + Selenea |
+| `Magnetaris-2.206.json` | 2.206 | Steam | yes | A new Magnetaris world ("Magnus"): `playerGaugeDamages`, magnetic stabilization, float.MinValue sentinels |
 
 `Interplanetary-2.102.json` is a raw WGS blob exactly as the game wrote it — the only fixture that
 proves the BOM-less path on real bytes, and the only multi-planet one. **It must never gain a BOM.**

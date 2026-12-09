@@ -30,7 +30,7 @@ developers of The Planet Crafter.
 | | |
 |---|---|
 | **Platforms** | Linux (AppImage), Windows (zip), macOS (unsigned `.app`) |
-| **Game versions tested** | The Planet Crafter **2.008** and **2.102** (*Skeo*) on Steam and Xbox / PC Game Pass; **2.103** on Steam (since v1.6.0); **2.104** on Steam (since v1.8.10) |
+| **Game versions tested** | The Planet Crafter **2.008** and **2.102** (*Skeo*) on Steam and Xbox / PC Game Pass; **2.103** on Steam (since v1.6.0); **2.104** on Steam (since v1.8.10); **2.206** (*Magnetaris*) on Steam (since v1.10.0) |
 | **Languages** | 15 — English (US/UK), French, German, Spanish, Italian, Polish, Portuguese (PT/BR), Russian, Turkish, Japanese, Korean, Chinese (Simplified/Traditional) |
 | **License** | [GNU GPL v3-or-later](https://github.com/Valkerran/PCEdit/blob/main/LICENSE) |
 | **Downloads** | [Latest release](https://github.com/Valkerran/PCEdit/releases/latest) · [all releases](https://github.com/Valkerran/PCEdit/releases) |
@@ -40,7 +40,7 @@ developers of The Planet Crafter.
 
 | Page | What it does | Details |
 |---|---|---|
-| **Overview** | Player summary, per-planet terraforming levels (oxygen, heat, pressure, plants, insects, animals, purification), and a warning with **Repair** for a save left with over-full containers | [Overview & Terraforming](Overview-and-Terraforming) |
+| **Overview** | Player summary, per-planet terraforming levels (oxygen, heat, pressure, plants, insects, animals, purification, magnetic stabilization), and a warning with **Repair** for a save left with over-full containers | [Overview & Terraforming](Overview-and-Terraforming) |
 | **Inventories** | Browse every inventory in the save, find inventories and items by name or id, see which containers you built, move items (or part of a stack) from one inventory to another | [Inventories](Inventories) |
 | **Logistics** | Edit a logistics container's demand groups, supply groups and priority | [Logistics Editor](Logistics-Editor) |
 | **Terra Tokens** | Grant terra tokens to a player | [Terra Tokens](Terra-Tokens) |

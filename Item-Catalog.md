@@ -6,7 +6,7 @@ file — and an id PCEdit does not know still loads, still edits, and still move
 
 | File | Contents | Used by |
 |---|---|---|
-| `PCEdit.App.Core/Data/ItemCatalog.json` | 636 items in 17 categories | [Inventories](Inventories) — item name + category icon · [Logistics Editor](Logistics-Editor) — the demand / supply pick-list |
+| `PCEdit.App.Core/Data/ItemCatalog.json` | 711 items in 17 categories | [Inventories](Inventories) — item name + category icon · [Logistics Editor](Logistics-Editor) — the demand / supply pick-list |
 
 It is an embedded resource read through `IItemCatalog`. `ILogisticsGroupCatalog` is a projection of
 the same data, not a separate file: the logistics pick-list is every item flagged `canDemand` /
@@ -93,7 +93,12 @@ History: the catalog was seeded from a single *Prime* save (278 items), grew to 
 release once Humble / Toxicity / Aqualis / Selenea saves were mined, and reached 628 in **v1.4.0**,
 when every item was matched to its real in-game name and backfilled from the developer changelog.
 **v1.8.10** added 8 more (636) for game 2.104: the purification booster rocket and seven ids the
-game's own name table lists. Every item id in the repository's sample saves is now named. See [New Game Version](New-Game-Version).
+game's own name table lists. **v1.10.0** added 75 (711) for game 2.206, the Magnetaris DLC: 57 ids
+the game's name table lists, `EscapePodMagnetaris`, and 17 internal variants with no English text
+(hatched larvae, two plants), named after their siblings. Logistics use of the new resources is
+inferred from similar items, not yet seen in a save ([#201](https://github.com/Valkerran/PCEdit/issues/201)). Every id the game's name table lists is
+now catalogued except `KeyCard1`, a spelling variant of the `Keycard1` saves actually write, and
+every item id in the repository's sample saves is named. See [New Game Version](New-Game-Version).
 
 ## Icons
 

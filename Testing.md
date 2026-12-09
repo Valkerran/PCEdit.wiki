@@ -46,6 +46,7 @@ The Game Pass corruption bug (v1.1.1) has a test per branch:
 | `Humble-2.102.json` | 2.102 | Steam | yes | Single planet (Humble) |
 | `Humble-2.103.json` | 2.103 | Steam | yes | The same Humble world, re-saved by 2.103 |
 | `Interplanetary-2.102.json` | 2.102 | Xbox / Game Pass | **no** | The BOM-less path, and the only multi-planet save |
+| `Magnetaris-2.206.json` | 2.206 | Steam | yes | Single planet (Magnetaris); the only fixture with 2.206 keys (`playerGaugeDamages`, `unitMagneticStabilizationLevel`) |
 
 Rules for handling them:
 
