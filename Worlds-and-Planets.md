@@ -9,6 +9,7 @@ Aqualis, Selenea, the *Skeo* moon (2.102), Magnetaris (2.206), and so on. PCEdit
 |---|---|
 | [Overview](Overview-and-Terraforming) | One terraforming card per planet in the save, and each player's current planet |
 | [Inventories](Inventories) | A **World** filter — only on a save with more than one world |
+| [Inventories → Move](Inventories#moving-an-item) | The same **World** filter in the destination picker, opening on the item's own world (since v1.11.0) |
 | [Teleport](Teleport) | The destination world, and landmarks labelled with the planet they sit on |
 
 On a single-planet save the world controls are hidden entirely; there is nothing to choose between.

@@ -92,8 +92,12 @@ original could not be reopened, so repaired data is never left loaded against th
   stored `Inventory.Size`, so PCEdit never makes an inventory over-full. Moving *out of* an
   over-full one is always allowed.
 - **`GetDestinationOptions`** builds the Move dialog's list. Each `InventoryOptionView` carries its
-  `Kind` and owning container's object id, and has a `Matches()` using `IdSearch`, so the dialog
-  and the page search the same way.
+  `Kind`, owning container's object id, `PlanetId` and `Origin` (since v1.11.0), and has a
+  `Matches()` using `IdSearch`, so the dialog and the page search the same way.
+  **`GetSourcePlanetId`** gives the planet of the inventory an item is in, which is where the
+  dialog's World filter opens. `SelectInventoryViewModel` filters the list with the page's
+  `InventoryFilter` (minus *Needs attention*) and `WorldFilterOption`, whose entries both build
+  with `WorldFilterOption.ListFor`.
 - **`GetLogisticsContainer` / `UpdateLogistics`** read and write demand groups, supply groups and
   priority. Only logistics containers carry a `priority` key, which is how one is recognised.
 

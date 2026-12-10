@@ -102,6 +102,14 @@ On a stack, the picker first asks **how many** to move (since **v1.7.0**), with 
 Containers that are already full are not offered, and one without room for the number you picked is
 greyed out. **Escape** closes the picker without moving anything (since **v1.8.9**).
 
+Since **v1.11.0** the picker has the same filters as the page: chips for **All**, **Players**,
+**Equipment**, **Containers** and **Built by you** (there is no *Needs attention* chip, since full
+containers are never offered), and, on a save with more than one world, a **World** filter. The
+picker opens on the world the item is already on; pick *All worlds* to see every destination,
+each then labelled with its planet. Each destination also carries its **Built by you** / **Map** /
+**Wreck** tag. If the search and filters hide everything, the picker says so. The filters reset
+each time the picker opens.
+
 What PCEdit enforces:
 
 - The item leaves the source inventory before it is added to the destination — it is never in two
