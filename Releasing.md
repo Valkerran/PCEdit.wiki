@@ -30,6 +30,10 @@ Rules the pipelines enforce:
 - **CI** (`version-guard`) fails a PR if `<VersionPrefix>` is not `X.Y.Z`, or if it is *behind* the
   newest `vX.Y.Z` tag. It **warns** once `<VersionPrefix>` has caught up to the latest release tag —
   that warning is the reminder to bump before the next release.
+- **CI** (`version-guard`) also fails while `global.json` pins an SDK that a later .NET security
+  release has superseded. Native AOT ships the runtime inside the executable, so move to the SDK
+  it names, run `dotnet restore PCEdit.slnx --force-evaluate` and commit the lock files first.
+  Release runs CI before building, so this blocks a release too.
 - **Release** refuses to build if a pushed tag disagrees with `<VersionPrefix>`, if a manual run
   targets a version whose tag already exists, or if a manual run is not on `main`.
 

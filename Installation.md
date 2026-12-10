@@ -67,7 +67,7 @@ Minimum macOS version is 12.0 (Monterey), since **v1.8.6** — Avalonia's own na
 
 ## Run from source
 
-Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download) (the repo pins SDK `10.0.404`
+Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download) (the repo pins SDK `10.0.405`
 exactly in `global.json`).
 
 ```bash

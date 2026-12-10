@@ -8,7 +8,7 @@ dotnet build PCEdit.SaveFileHandler/PCEdit.SaveFileHandler.csproj   # fast inner
 dotnet run --project PCEdit.Desktop/PCEdit.Desktop.csproj           # the app
 ```
 
-`global.json` pins the SDK exactly (`10.0.404`, `rollForward: disable`, since v1.9.0): the SDK decides the Native AOT compiler packages the lock files record. Tests are in [Testing](Testing).
+`global.json` pins the SDK exactly (`10.0.405` since v1.10.1, `rollForward: disable` since v1.9.0): the SDK decides the Native AOT compiler packages the lock files record, and which .NET runtime security fixes ship, since Native AOT compiles the runtime into the executable. CI fails while a newer .NET security release exists for the pinned channel (see `version-guard` below). Tests are in [Testing](Testing).
 
 ## NuGet lock files
 
@@ -36,6 +36,9 @@ dotnet publish PCEdit.Desktop/PCEdit.Desktop.csproj --no-restore -c Release -r l
 A Dependabot PR can occasionally miss a lock file for a project affected only through a
 `ProjectReference` ([dependabot-core#13950](https://github.com/dependabot/dependabot-core/issues/13950)).
 That fails loudly with `NU1004` on the PR; run `dotnet restore` on the branch and commit the lock.
+An Avalonia or DI update always does this: the Desktop.Tests scope and the other projects' scope
+both edit the shared App.Core and Desktop projects, and each can only rewrite its own lock files.
+Take one of the PRs, run `dotnet restore PCEdit.slnx` on it, and close the other scope's copy.
 
 ## Release artifacts
 
@@ -195,7 +198,7 @@ Gate releases on the Ubuntu 22.04 / 24.04 / Fedora / Arch rows being green.
 |---|---|
 | `build-test` | Locked restore · the three test projects · build `PCEdit.Desktop` · check the Avalonia build-telemetry targets are **not** imported (in the app and in the UI tests) · publish `linux-x64` and run `verify-app-local-icu.sh` · regenerate the localization satellites, the AppStream metadata and the item catalog and **fail on any diff** |
 | `test-cross-os` | A locked restore and the same three test projects on `windows-latest` and `macos-latest`. The restore catches a graph that resolves differently per OS on the PR rather than mid-release; the tests catch file-system and path behaviour that differs from Linux |
-| `version-guard` | `<VersionPrefix>` is `X.Y.Z` and not behind the newest release tag |
+| `version-guard` | `<VersionPrefix>` is `X.Y.Z` and not behind the newest release tag · `global.json` pins an SDK that has every .NET security release of its channel (`tools/ci/check_sdk_security.py`, since v1.10.1). The runtime pack is in no lock file, so Dependabot cannot raise this |
 
 `.github/workflows/release.yml` builds and publishes the artifacts — see [Releasing](Releasing).
 
